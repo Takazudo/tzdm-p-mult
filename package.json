@@ -8,16 +8,19 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "dev": "pnpm --dir doc dev",
-    "build": "zudo-circuit-doc models && zudo-circuit-doc generate && pnpm --dir doc build",
-    "check": "zudo-circuit-doc check && pnpm --dir doc check",
+    "dev": "node doc/viewer/build.mjs && pnpm --dir doc dev",
+    "build": "node doc/viewer/build.mjs && zudo-circuit-doc models && zudo-circuit-doc generate && pnpm --dir doc build",
+    "check": "node doc/viewer/build.mjs --check && zudo-circuit-doc check && pnpm --dir doc check",
     "circuit:check": "zudo-circuit-doc validate",
     "circuit:generate": "zudo-circuit-doc generate",
     "circuit:doctor": "zudo-circuit-doc doctor",
     "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken",
-    "previews:generate": "zudo-circuit-doc footprints generate"
+    "previews:generate": "zudo-circuit-doc footprints generate",
+    "viewer:pin": "node doc/viewer/build.mjs --pin"
   },
   "devDependencies": {
-    "@takazudo/zudo-circuit-doc": "0.5.0"
+    "@takazudo/zudo-circuit-doc": "0.5.0",
+    "esbuild": "0.28.2",
+    "three": "0.180.0"
   }
 }

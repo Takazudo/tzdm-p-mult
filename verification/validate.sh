@@ -5,6 +5,9 @@ cd "$(dirname "$0")/.."
 for hook in hardware/*/test/offline.sh; do
   if [[ -f $hook ]]; then echo "== $hook"; bash "$hook"; fi
 done
+node doc/viewer/build.mjs --self-test
+python3 verification/bom_pages.py --check
+python3 verification/bom_pages.py --self-test
 pnpm circuit:doctor
 pnpm circuit:check
 pnpm circuit:generate

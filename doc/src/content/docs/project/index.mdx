@@ -4,17 +4,30 @@ description: "One group of four jacks for Intellijel 1U and two groups of four f
 sidebar_position: 1
 ---
 
-Takazudo Modular (tzdm) passive multiple: 3.5 mm jacks wired tip to tip, with no power and no active parts. Plug a signal into any jack of a group and take copies from the others. Nothing is ordered, built or measured, and both variants stay on **physical hold**.
+Takazudo Modular (tzdm) passive multiple: 3.5 mm jacks wired tip to tip, with no power and no active parts. Plug a signal into any jack of a group and take up to three copies from the others.
 
-## Two variants share one schematic sheet
+The digital design of both variants is complete. **Physical hold:** nothing is ordered, built or measured.
 
-| Variant | Format | Groups | Planned width |
-| --- | --- | --- | --- |
-| [tzdm-p-mult-1u](/docs/project/tzdm-p-mult-1u/) | Intellijel 1U | One group of 4 (J1–J4) | 5HP |
-| [tzdm-p-mult-3u](/docs/project/tzdm-p-mult-3u/) | Eurorack 3U | Two separate groups of 4: A (J1–J4), B (J5–J8) | 2HP |
+## Two variants, one circuit
 
-The [architecture](/docs/architecture/) page has the net table. The only part is the Qingpu WQP518MA jack; its evidence and open questions are in the [component catalog](/docs/components/).
+| | [tzdm-p-mult-1u](/docs/project/tzdm-p-mult-1u/) | [tzdm-p-mult-3u](/docs/project/tzdm-p-mult-3u/) |
+| --- | --- | --- |
+| Format and width | Intellijel 1U, 5HP | Eurorack 3U, 2HP |
+| Groups | One group of 4 (J1–J4) | Two separate groups of 4: A (J1–J4), B (J5–J8) |
+| Panel | 25.00 × 39.65 mm | 9.80 × 128.50 mm |
+| Board | 24.8 × 21.6 mm, 2 layers | 9.0 × 109.8 mm, 2 layers |
+| Depth behind the panel, nominal | 12.5 mm | 12.5 mm |
+| Parts | [4 jacks](/docs/project/tzdm-p-mult-1u/bom/) | [8 jacks](/docs/project/tzdm-p-mult-3u/bom/) |
+
+The [architecture](/docs/architecture/) page has the net table and explains the loading limit. [How to use it](/docs/project/how-to-use/) covers patching and assembly.
+
+## The widths are the smallest that pass the checks
+
+- **1U at 5HP:** the jacks stand in two columns with their ground terminals facing inward. A search over positions and rotations found no way to fit four jacks in 4HP, even with zero clearance ([width study](https://github.com/Takazudo/tzdm-p-mult/blob/main/hardware/tzdm-p-mult-1u/cad/width_study.py)).
+- **3U at 2HP:** the eight jacks stand in one column. A 9 mm jack body needs more than one 5.08 mm unit, so 2HP is the minimum. The column needs nearly all of the board height a 3U case allows ([width study](https://github.com/Takazudo/tzdm-p-mult/blob/main/hardware/tzdm-p-mult-3u/cad/width-study.md)).
+
+Both results are calculated from the jack drawing. They do not prove that real parts fit.
 
 ## The jack is the main open question
 
-The pad drills are held until real jacks are measured. See [verification](/docs/verification/) for what is checked and what is not.
+The only part is the Qingpu WQP518MA. Its [component record](/docs/components/records/wqp518ma/) rests on one drawing, and the pad drills are held until real jacks are measured. See [next actions](/docs/project/next-actions/).

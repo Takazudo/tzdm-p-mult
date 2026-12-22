@@ -12,6 +12,14 @@
     {
       "path": "img/tzdm-p-mult-3u/layout.svg",
       "reason": "Jack layout of tzdm-p-mult-3u: byte-identical copy of hardware/tzdm-p-mult-3u/cad/drawings/tzdm-p-mult-3u-assembly.svg, checked by verification/publication.py."
+    },
+    {
+      "path": "viewer/tzdm-p-mult-1u/tzdm-p-mult-1u-assembly.glb",
+      "reason": "3D viewer model of tzdm-p-mult-1u, pinned in circuit/publication/viewers.json and checked by doc/viewer/build.mjs. Project-generated geometry, not vendor CAD."
+    },
+    {
+      "path": "viewer/tzdm-p-mult-3u/tzdm-p-mult-3u-assembly.glb",
+      "reason": "3D viewer model of tzdm-p-mult-3u, pinned in circuit/publication/viewers.json and checked by doc/viewer/build.mjs. Project-generated geometry, not vendor CAD."
     }
   ]
 }

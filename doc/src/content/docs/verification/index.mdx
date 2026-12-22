@@ -6,7 +6,7 @@ sidebar_position: 1
 
 All results are checks on committed files. There are no bench measurements and no fit results.
 
-## Schematic checks pass for both variants
+## Both boards pass their electrical and design rule checks
 
 `bash verification/kicad.sh` runs with KiCad 10.0.9:
 
@@ -15,15 +15,25 @@ All results are checks on committed files. There are no bench measurements and n
 | Library and schematic regeneration | Committed files match their generators exactly |
 | Electrical rules | No finding on either schematic |
 | Netlist | The four tips of a group are one net, A and B are isolated, every sleeve is GND, every switch contact is unconnected |
-| Netlist mutations | An open tip, joined groups, a lifted sleeve and a connected switch contact are each rejected |
-| Board tools | Trial boards pass the design rules with schematic parity and rebuild identically; an open tip bus and a short between groups are rejected |
+| Design rules with schematic parity | 0 violations, 0 unconnected items and 0 schematic differences on each board |
+| Copper of the 3U board, traced without net names | A tips, B tips and ground are three separate pieces |
+| Board regeneration | Boards, panels, drawings, review Gerbers, parts lists and 3D models match a fresh build |
 
-`bash verification/validate.sh` checks the component evidence, the generated pages, links and what the site publishes. It needs no KiCad.
+Each group of checks is also run on deliberately broken copies, such as an open tip bus or joined groups, and must reject them.
+
+## Both boards pass their calculated fit checks
+
+`bash verification/validate.sh` reads the board and panel files and compares clearances with the jack tolerance and with fabrication tolerances: 24 checks on the 1U and 25 on the 3U. The results are on the [1U](/docs/project/tzdm-p-mult-1u/) and [3U](/docs/project/tzdm-p-mult-3u/) pages.
+
+The same script checks the component evidence, parts lists, 3D model hashes, generated pages, links and what the site publishes. It needs no KiCad.
+
+`node verification/browser.mjs` loads both 3D viewers in a browser and captures the main pages in desktop and mobile sizes, light and dark. It is run by hand.
 
 ## Physical checks: NOT RUN
 
 | Check | Reason |
 | --- | --- |
 | Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Jack bodies side by side, and the board between the rails | No board exists |
 | Panel thread engagement, nut and washer | Hardware sizes have no source |
-| Continuity and isolation of a built board | No board exists |
+| Continuity within a group, isolation between groups and from ground | No board exists |

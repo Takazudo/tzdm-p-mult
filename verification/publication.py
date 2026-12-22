@@ -1,4 +1,5 @@
 """Check exactly what the built site publishes. Run after `pnpm build`; --self-test proves the rejections."""
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -13,6 +14,10 @@ FIXED = {'404.html', 'index.html', '__zfb/routes.json', 'llms.txt', 'llms-full.t
          'theme-packs/index.json', 'theme-packs/graphite/meta.json', 'theme-packs/graphite/pack.css'}
 BUNDLE = re.compile(r'assets/(islands[-.\w]*|styles)-[a-z0-9]{8}\.(js|mjs|wasm|css)')
 DENIED = re.compile(rb'/workspace/|/Users/|/home/(?!runner/\.cargo/)|ghp_[a-zA-Z0-9]{30}|PRIVATE KEY')
+VIEWERS = json.loads(Path('circuit/publication/viewers.json').read_text())['variants']
+# Written by doc/viewer/build.mjs, which pins the models; the models themselves are listed in assets.json.
+VIEWER_CODE = {'viewer/boot.js', 'viewer/scene.js', 'viewer/viewer.css', 'viewer/THREE-LICENSE.txt',
+               *(f'viewer/{v["id"]}/index.html' for v in VIEWERS)}
 PRIVATE_LINK = re.compile(rb'/docs/claude/|/files/|@[\w.-]+\.(?:com|dev)\b')
 
 
@@ -50,11 +55,16 @@ def files(folder):
 
 
 def check(root=Path('doc/dist'), public=Path('doc/public')):
-    allowed = {a['path'] for a in json.loads(Path('circuit/publication/assets.json').read_text())['assets']}
+    allowed = {a['path'] for a in json.loads(Path('circuit/publication/assets.json').read_text())['assets']} | VIEWER_CODE
     published = dict(files(public))
     if extra := set(published) - allowed:
         sys.exit(f'Unlisted public asset {sorted(extra)}')
+    if absent := allowed - set(published):
+        sys.exit(f'Missing public asset {sorted(absent)}')
+    models = {f'viewer/{v["id"]}/{v["id"]}-assembly.glb': v['sha256'] for v in VIEWERS}
     for name, data in published.items():
+        if name.endswith('.glb') and hashlib.sha256(data).hexdigest() != models.get(name):
+            sys.exit(f'Public model {name} differs from circuit/publication/viewers.json')
         if match := re.fullmatch(r'img/([\w-]+)/layout\.svg', name):
             variant = match[1]
             source = Path(f'hardware/{variant}/cad/drawings/{variant}-assembly.svg')
@@ -84,6 +94,8 @@ def self_test():
     faults = {
         'an unlisted public file': ('Unlisted public asset', lambda r, p: (p / 'stray.glb').write_bytes(b'glTF')),
         'an unexpected built file': ('Unexpected output', lambda r, p: (r / 'stray.glb').write_bytes(b'glTF')),
+        'a changed model': ('differs from circuit/publication/viewers.json', lambda r, p: [
+            f.write_bytes(f.read_bytes() + b'x') for f in p.rglob('*.glb')]),
         'a changed built asset': ('differs from doc/public', lambda r, p: (r / 'favicon.svg').write_bytes(b'<svg/>')),
         'a local path': ('Denied bytes', lambda r, p: (r / page).write_bytes((r / page).read_bytes() + b'/Users/x')),
         'a missing page': ('Missing output', lambda r, p: (r / page).unlink()),

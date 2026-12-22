@@ -367,5 +367,8 @@ Keep routine tool chatter out of the report. Update next actions when the projec
 | --- | --- |
 | `bash verification/validate.sh` | Offline: evidence, generated pages, site build, links, publication allowlist, each variant's `test/offline.sh` |
 | `bash verification/kicad.sh` | KiCad 10.0.9: library and schematic regeneration, ERC, netlist mutations, shared board tools, each variant's `test/check.sh` |
+| `node verification/browser.mjs` | By hand after `pnpm build`: both 3D viewers, their fallback and page screenshots |
+
+After a board or panel change, rebuild the variant with its `cad/build.py`, then run `pnpm viewer:pin` and `python3 verification/bom_pages.py`, and review the diff.
 
 `hardware/shared/gen/spec.py` is the only circuit source. Each variant owns its board geometry in `hardware/<variant>/cad/layout.py`. The jack pad drills are held; see the `component-qingpu-wqp518ma` record. Every board is digital work on physical hold: no check here is a fit or bench result.
