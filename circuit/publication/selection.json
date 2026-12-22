@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "recordIds": [
+    "rec-wqp518ma"
+  ],
+  "sourceIds": [
+    "src-wqp518ma-drawing",
+    "src-wqp518ma-drawing-tayda",
+    "src-wqp518ma-lcsc-listing",
+    "src-wqp518ma-primary-unavailable",
+    "src-wqp518ma-project"
+  ],
+  "linkableSourceIds": [
+    "src-wqp518ma-drawing",
+    "src-wqp518ma-lcsc-listing",
+    "src-wqp518ma-project"
+  ],
+  "documentSelections": [
+    {
+      "recordId": "rec-wqp518ma",
+      "sourceId": "src-wqp518ma-drawing",
+      "documentKind": "drawing"
+    }
+  ],
+  "documentExceptions": [],
+  "expect": {
+    "records": 1,
+    "sources": 5,
+    "integrationRules": 0,
+    "packages": 0
+  }
+}

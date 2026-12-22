@@ -1,0 +1,14 @@
+---
+title: "Decisions"
+description: "Accepted choices for the passive multiple and their reasons."
+sidebar_position: 1
+---
+
+| Decision | Reason |
+| --- | --- |
+| Passive, with no buffer and no power connector | Smallest and simplest module; the loading limit is documented in the [architecture](/docs/architecture/) |
+| Groups A and B stay separate, with no normalled bridge | Two independent sources can be used at once without a rule to remember |
+| One shared four-jack sheet and jack library | Both variants stay electrically identical; the jack hold is settled once |
+| Two-layer 1.6 mm boards with ground on both sides | One signal net per group needs no more layers, and 1.6 mm is the stiffest standard choice |
+| Pad drills carried over from tzdm-ao unchanged | They wait for one jack measurement that applies to both projects |
+| Mechanical panels without artwork | The panel design is planned separately, across several modules |

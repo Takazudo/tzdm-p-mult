@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "path": "favicon.svg",
+      "reason": "Site favicon; not component evidence or CAD."
+    },
+    {
+      "path": "img/tzdm-p-mult-1u/layout.svg",
+      "reason": "Jack layout of tzdm-p-mult-1u: byte-identical copy of hardware/tzdm-p-mult-1u/cad/drawings/tzdm-p-mult-1u-assembly.svg, checked by verification/publication.py."
+    },
+    {
+      "path": "img/tzdm-p-mult-3u/layout.svg",
+      "reason": "Jack layout of tzdm-p-mult-3u: byte-identical copy of hardware/tzdm-p-mult-3u/cad/drawings/tzdm-p-mult-3u-assembly.svg, checked by verification/publication.py."
+    }
+  ]
+}

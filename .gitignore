@@ -24,8 +24,6 @@ doc/src/content/docs/claude-agents/
 npm-debug.log*
 pnpm-debug.log*
 
-.cloudflare/
-.wrangler/
 visual-results/
 
 # KiCad local state and generator caches

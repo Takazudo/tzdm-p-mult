@@ -1,0 +1,29 @@
+---
+title: "Verification"
+description: "Which digital checks exist, what they prove, and the physical checks that have not been run."
+sidebar_position: 1
+---
+
+All results are checks on committed files. There are no bench measurements and no fit results.
+
+## Schematic checks pass for both variants
+
+`bash verification/kicad.sh` runs with KiCad 10.0.9:
+
+| Check | What it proves |
+| --- | --- |
+| Library and schematic regeneration | Committed files match their generators exactly |
+| Electrical rules | No finding on either schematic |
+| Netlist | The four tips of a group are one net, A and B are isolated, every sleeve is GND, every switch contact is unconnected |
+| Netlist mutations | An open tip, joined groups, a lifted sleeve and a connected switch contact are each rejected |
+| Board tools | Trial boards pass the design rules with schematic parity and rebuild identically; an open tip bus and a short between groups are rejected |
+
+`bash verification/validate.sh` checks the component evidence, the generated pages, links and what the site publishes. It needs no KiCad.
+
+## Physical checks: NOT RUN
+
+| Check | Reason |
+| --- | --- |
+| Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Panel thread engagement, nut and washer | Hardware sizes have no source |
+| Continuity and isolation of a built board | No board exists |
