@@ -87,8 +87,8 @@ def self_test():
         'a changed built asset': ('differs from doc/public', lambda r, p: (r / 'favicon.svg').write_bytes(b'<svg/>')),
         'a local path': ('Denied bytes', lambda r, p: (r / page).write_bytes((r / page).read_bytes() + b'/Users/x')),
         'a missing page': ('Missing output', lambda r, p: (r / page).unlink()),
-        'a foreign canonical link': ('Invalid canonical', lambda r, p: (r / page).write_bytes(
-            (r / page).read_bytes().replace(f'href="{SITE}docs/project/"'.encode(), b'href="https://example.org/"'))),
+        'a foreign canonical link': ('Invalid canonical', lambda r, p: (r / page).write_text(re.sub(
+            r'<link[^>]*canonical[^>]*>', '<link rel="canonical" href="https://example.org/">', (r / page).read_text()))),
     }
     for label, (want, mutate) in faults.items():
         with tempfile.TemporaryDirectory() as tmp:

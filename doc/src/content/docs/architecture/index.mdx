@@ -8,17 +8,17 @@ sidebar_position: 1
 
 ```mermaid
 flowchart LR
-  subgraph A["Group A: 1U and 3U"]
-    J1((J1)) --- TA["/A/TIP"]
-    J2((J2)) --- TA
-    TA --- J3((J3))
-    TA --- J4((J4))
-  end
   subgraph B["Group B: 3U only"]
     J5((J5)) --- TB["/B/TIP"]
     J6((J6)) --- TB
     TB --- J7((J7))
     TB --- J8((J8))
+  end
+  subgraph A["Group A: 1U and 3U"]
+    J1((J1)) --- TA["/A/TIP"]
+    J2((J2)) --- TA
+    TA --- J3((J3))
+    TA --- J4((J4))
   end
 ```
 
