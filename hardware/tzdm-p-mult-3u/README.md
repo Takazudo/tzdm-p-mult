@@ -1,9 +1,10 @@
 # tzdm-p-mult-3u
 
-Eurorack 3U passive multiple: two separate groups of four connected jacks, A (J1–J4) and B (J5–J8). Planned width 2HP. Digital work on physical hold.
+Eurorack 3U, 2HP passive multiple: two separate groups of four connected jacks, A (J1–J4) and B (J5–J8). Digital work on physical hold.
 
-- `cad/tzdm-p-mult-3u.kicad_sch` and `.kicad_pro` are generated. Edit `hardware/shared/gen/spec.py` and run `python3 hardware/shared/gen/generate.py`.
-- `cad/layout.py` will be the single source of the board and panel geometry. Not written yet.
-- `test/check.sh` (needs KiCad) and `test/offline.sh` (Python 3 standard library only) are run by `verification/kicad.sh` and `verification/validate.sh` when they exist.
+- `cad/layout.py` is the only source of the board and panel geometry. After a change, run `/usr/bin/python3 cad/build.py` (KiCad 10.0.9, trimesh) and `python3 cad/width_study.py`, then commit every file they write. `--renders DIR` also writes pictures to look at.
+- `cad/tzdm-p-mult-3u.kicad_sch` and `.kicad_pro` come from `hardware/shared/gen/`.
+- `cad/fab/` holds Gerbers, drill files and the parts list for review only. `cad/assembly/` holds the 3D model.
+- `test/check.sh` (needs KiCad) covers the rebuild, design rules, nets and copper isolation. `test/offline.sh` (Python standard library) covers the mechanical fit. Both include failing mutations.
 
-See [shared hardware](../shared/README.md) for the board tools.
+See the [3U page](../../doc/src/content/docs/project/tzdm-p-mult-3u/index.mdx) for results and holds, and [shared hardware](../shared/README.md) for the board tools.

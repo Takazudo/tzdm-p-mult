@@ -1,11 +1,75 @@
 ---
 title: "tzdm-p-mult-3u"
-description: "Eurorack 3U passive multiple, 2HP planned. Schematic only; the board is not drawn yet."
+description: "Eurorack 3U, 2HP passive multiple with two separate groups of four jacks: size, layout, nets, checks and holds."
 sidebar_position: 4
 ---
 
-Eurorack 3U passive multiple with two separate groups of four connected jacks, A (J1–J4) and B (J5–J8), planned at 2HP. **Physical hold.**
+Eurorack 3U passive multiple with two separate groups of four connected jacks. Plug a signal into any jack of a group and take copies from the other three. There is no power connector. **Physical hold:** nothing is ordered, built or measured.
 
-## Schematic is ready; the board is not drawn yet
+## It fits 2HP with eight jacks in one column
 
-The generated schematic has a clean electrical rules check, and its nets match the [net table](/docs/architecture/). Board, panel, mechanical checks and drawings are tracked in [issue #4](https://github.com/Takazudo/tzdm-p-mult/issues/4).
+| Item | Value |
+| --- | --- |
+| Panel | 9.80 × 128.50 mm (2HP), drawn 1.6 mm thick |
+| Board | 9.0 × 109.8 mm, 2 layers, 1.6 mm |
+| Jacks | 8 × Qingpu WQP518MA, 13.68 mm apart |
+| Depth behind the panel | 12.5 mm nominal |
+| Fixing | One M3 hole at the top and one at the bottom, Ø3.2 mm, centred |
+
+![Front and rear view of the board with group A on the upper four jacks and group B on the lower four](/img/tzdm-p-mult-3u/layout.svg)
+
+The bare panel does not show where group A ends and group B starts. The later panel artwork must solve that. The board marks the groups on its rear side.
+
+## The two groups share only ground
+
+| Net | Pins |
+| --- | --- |
+| `/A/TIP` | J1.T, J2.T, J3.T, J4.T |
+| `/B/TIP` | J5.T, J6.T, J7.T, J8.T |
+| `GND` | J1.S to J8.S |
+| none | Every switch contact (TN) |
+
+Each tip net is one 0.8 mm track on the rear copper. Ground fills both sides. See [architecture](/docs/architecture/) for loading.
+
+## A taller board made room, so the jack footprint stays unchanged
+
+The sleeve pad of each jack sits just below the body of the jack above. It needs 0.25 mm: 0.15 mm for the body tolerance and 0.10 mm for position error.
+
+| Option at 2HP | Board height | Sleeve pad to next body | Result |
+| --- | --- | --- | --- |
+| Planned board | 108.0 mm | 0.036 mm | Fails |
+| Sleeve pad trimmed to a 0.20 mm ring | 108.0 mm | 0.156 mm | Fails |
+| Taller board, chosen | 109.8 mm | 0.285 mm as drawn | Passes with 0.035 mm left |
+
+3HP is not needed. The board stays below the project limit of 110 mm, including 0.2 mm for the routed edge.
+
+## Digital checks pass
+
+| Check | Result |
+| --- | --- |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Copper traced without net names | A tips, B tips and sleeves are three separate pieces; every switch pad is alone |
+| Rebuild | Board, panel, drawings, review files, parts list and 3D model are identical |
+| Body to panel side | 0.40 mm, 0.15 mm left after tolerances |
+| Thread in the panel hole (Ø6.6 mm) | 0.30 mm radial, 0.075 mm left after tolerances |
+| Thread in front of the nut | 1.8 mm with a 1.6 mm FR-4 panel, 1.4 mm with 2.0 mm aluminium |
+| Ø8 mm plugs | 5.68 mm apart in the column, 2.16 mm to the same module next door |
+| Ø10 mm plugs, reported only | 3.68 mm apart in the column, 0.16 mm to the same module next door |
+
+The checks also reject 19 deliberate faults, such as a bridge between the groups or two jacks 0.1 mm closer. Nut, washer, screw head and plug sizes are trial values without a source.
+
+## The centred fixing holes suit sliding nuts
+
+[Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm) give the 9.80 mm width, the Ø3.2 mm holes and their height. The drawing puts the first hole 7.5 mm from the left edge and further holes on a 5.08 mm grid, but it does not say where a 2HP hole goes. At 7.5 mm only 0.7 mm of panel would remain beside the hole, and the screw head would hang over the edge.
+
+A centred hole is 2.48 mm from the nearest grid position. It works with sliding nuts, but it does not line up with a threaded strip when the neighbouring modules follow the grid.
+
+## Holds
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| 0.035 mm left between a sleeve pad and the next body | Measure real jack bodies, then fit one board |
+| Nut, washer, screw head and plug sizes | Measure the real parts |
+| Panel material and thickness | Choose with the panel artwork |
+| Rail type | Check that the case uses sliding nuts |
