@@ -59,7 +59,7 @@ def pads() -> dict[str, dict]:
     out = {}
     for pad in children(parse(FOOTPRINT_FILE.read_text()), 'pad'):
         at, size, drill = (child(pad, k) for k in ('at', 'size', 'drill'))
-        out[pad[1]] = dict(at=(float(at[1]), float(at[2])), size=(float(size[1]), float(size[2])), drill=float(drill[1]))
+        out[pad[1]] = dict(shape=pad[3], at=(float(at[1]), float(at[2])), size=(float(size[1]), float(size[2])), drill=float(drill[1]))
     return out
 
 
@@ -77,9 +77,8 @@ def features() -> list[dict]:
     """The jack itself, without panel hardware."""
     out = jack_shell()
     for name, pad in sorted(pads().items()):
-        (x, y), (sx, sy) = pad['at'], pad['size']
-        # Terminal sections are unproven, so the envelope is the pad copper times the terminal length.
-        out.append(dict(name=f'terminal-{name}', shape=('rect', x - sx / 2, y - sy / 2, x + sx / 2, y + sy / 2),
+        # Terminal sections are unproven. A terminal that fits cannot be larger than its hole, so the envelope is the drill.
+        out.append(dict(name=f'terminal-{name}', shape=('circle', *pad['at'], pad['drill']),
                         h=(-P['terminal_len'], 0.0), fid='envelope'))
     return out
 
@@ -90,6 +89,15 @@ def hardware(panel_t: float) -> list[dict]:
     ring = ('circle', 0.0, 0.0, P['nut_d'])
     return [dict(name='washer', shape=ring, h=(h0, h0 + P['washer_h']), fid='envelope'),
             dict(name='nut', shape=ring, h=(h0 + P['washer_h'], h0 + P['washer_h'] + P['nut_h']), fid='envelope')]
+
+
+def pad_shape(name: str):
+    """Copper outline of a pad in the footprint frame, for clearance checks and drawings."""
+    pad = pads()[name]
+    (x, y), (sx, sy) = pad['at'], pad['size']
+    if pad['shape'] == 'circle':
+        return ('circle', x, y, sx)
+    return ('rect', x - sx / 2, y - sy / 2, x + sx / 2, y + sy / 2)  # exact for rect pads, conservative for others
 
 
 # --- placement and planar clearance ---------------------------------------------------------------------------
