@@ -103,7 +103,12 @@ def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 6.0) -> No
                 items.append(f'<circle cx="{n(px(j["x"]))}" cy="{n(py(j["y"]))}" r="3"/>')
             for name, pad in lib.items():
                 _, cx, cy, _ = G.place(('circle', *pad['at'], 0), j['x'], j['y'], j['rot'])
-                items.append(f'<circle cx="{n(px(cx))}" cy="{n(py(cy))}" r="{n(pad["size"][1] / 2)}" class="pad {name}"/>')
+                copper = G.place(G.pad_shape(name), j['x'], j['y'], j['rot'])
+                if copper[0] == 'circle':
+                    items.append(f'<circle cx="{n(px(cx))}" cy="{n(py(cy))}" r="{n(copper[3] / 2)}" class="pad {name}"/>')
+                else:
+                    _, ax, ay, bx, by = copper
+                    items.append(f'<rect x="{n(min(px(ax), px(bx)))}" y="{n(py(ay))}" width="{n(bx - ax)}" height="{n(by - ay)}" class="pad {name}"/>')
                 if rear:
                     items.append(f'<text x="{n(px(cx))}" y="{n(py(cy) + 0.4)}" class="pin {name}">{name}</text>')
             items.append(f'<text x="{n(px(j["x"]))}" y="{n(py(j["y"]) + 0.6)}" class="ref">{ref}</text>')
