@@ -25,14 +25,15 @@ Board 24.80 x 21.60 x 1.6. Panel 25.00 x 39.65. Depth behind the panel 12.5 nomi
 | Jack body to board edge, sides | 0.300 | 0.050 | 0.00 |
 | Jack body to board edge, top and bottom | 0.250 | 0.000 | 0.00 |
 | Pad copper to board edge (JLCPCB minimum 0.20) | 0.315 | 0.215 | 0.20 |
-| Board to panel side edge, jacks centred in their bores | 0.100 | 0.000 | 0.00 |
-| Same with the board pushed sideways by the bore play, reported only | 0.100 | -0.300 | none |
-| Board to rail lip, board shifted by the bore play | 0.450 | 0.050 | 0.00 |
-| Jack body to rail lip, board shifted by the bore play | 0.700 | 0.250 | 0.00 |
+| Board to panel side edge, jacks centred (the 25.40 slot is 0.40 wider than the panel) | 0.100 | -0.100 | -0.10 |
+| Same, jacks pushed fully sideways, reported only | 0.100 | -0.525 | none |
+| Board to rail lip, jacks centred | 0.450 | 0.250 | 0.00 |
+| Same, jacks pushed fully up or down, reported only | 0.450 | -0.175 | none |
+| Jack body to rail lip, jacks pushed fully up or down | 0.700 | 0.025 | 0.00 |
 | Nut to nut (dia 8 trial) | 2.000 | 1.800 | 0.50 |
 | Plug to plug (dia 8 trial) | 2.000 | 1.400 | 0.00 |
 | Screw head (dia 5.5 trial) to plug (dia 8) | 5.593 | 4.993 | 0.00 |
-| Plug (dia 8) inside the panel side edge | 2.400 | 1.800 | 0.00 |
+| Plug (dia 8) inside the panel side edge | 2.400 | 1.700 | 0.00 |
 | Plug to plug (dia 10), reported only | 0.000 | -0.600 | none |
 | Screw head to plug (dia 10), reported only | 4.593 | 3.993 | none |
 | Thread left in front of the trial nut, 1.6 mm FR-4 panel | 1.800 | 1.390 | 0.50 |
@@ -43,4 +44,4 @@ Board 24.80 x 21.60 x 1.6. Panel 25.00 x 39.65. Depth behind the panel 12.5 nomi
 
 Offsets and size errors are shown as negative numbers.
 
-Tolerances: jack body 0.15 per edge (drawing), board outline 0.1 per edge (JLCPCB regular routing, ±0.2 per dimension, read 2026-12-22), bore 0.1 on diameter, board shift in the bores 0.30, plugs 0.6, nut 0.1. Nut, washer, screw head, plug and bore values are project trials without a supplier source.
+Tolerances: jack body 0.15 per edge (drawing), board and panel outline 0.1 per edge (JLCPCB regular routing, ±0.2 per dimension, read 2026-12-22), bore 0.1 on diameter, largest jack shift in the bores 0.425, panel shift on M3 screws 0.10, plugs 0.6, nut 0.1. Nut, washer, screw head, plug and bore values are project trials without a supplier source.

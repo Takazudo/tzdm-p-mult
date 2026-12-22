@@ -39,22 +39,23 @@ The width study gives each jack only its body and sleeve pad, zero clearance, an
 
 KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences from the schematic. A fresh build reproduces every committed file.
 
-Worst case includes the ±0.15 mm jack body and ±0.2 mm board outline tolerances:
+Worst case includes the ±0.15 mm jack body and ±0.2 mm board and panel outline tolerances:
 
 | Clearance | Nominal, mm | Worst, mm |
 | --- | --- | --- |
 | Jack body to jack body | 1.00 | 0.70 |
 | Sleeve pad to the opposite jack body | 0.305 | 0.155 |
 | Pad copper to board edge | 0.315 | 0.215 |
-| Board to panel side edge, jacks centred | 0.10 | 0.00 |
-| Board to rail lip | 0.45 | 0.05 |
+| Board to panel side edge, jacks centred | 0.10 | −0.10 |
+| Board to rail lip, jacks centred | 0.45 | 0.25 |
+| Board to rail lip, jacks pushed fully up or down | 0.45 | −0.18 |
 | Between Ø8 mm plugs | 2.0 | 1.4 |
 | Between Ø10 mm plugs | 0.0 | −0.6 |
 | Thread left in front of the nut, 1.6 mm FR-4 panel | 1.80 | 1.39 |
 | Thread left in front of the nut, 2.0 mm aluminium panel | 1.40 | 1.05 |
 
 - **Plugs wider than about 9.4 mm may not fit side by side in one column.**
-- **Centre the jacks in their holes before tightening the nuts.** The holes leave 0.3 mm of play, which can push the board past the panel edge.
+- **Centre the jacks in their holes before tightening the nuts.** The holes leave 0.3 mm of play, 0.43 mm at worst. Off centre, the board can touch a rail or pass the panel edge.
 
 The [full fit report](https://github.com/Takazudo/tzdm-p-mult/blob/main/hardware/tzdm-p-mult-1u/test/fit-report.md) lists every check and tolerance.
 

@@ -28,9 +28,10 @@ REPORT = HERE / 'fit-report.md'
 ORIGIN = 100.0          # board_tools.ORIGIN
 EPS = 1e-4
 BODY_TOL = G.P['tolerance']
-EDGE_TOL = 0.10         # JLCPCB regular routing +/-0.2 on a dimension, so 0.1 per edge
+EDGE_TOL = 0.10         # JLCPCB regular routing +/-0.2 on a dimension, so 0.1 per edge; also assumed for the panel
 BORE_TOL = 0.10         # trial, as on tzdm-ao
-SHIFT = (L.JACK_BORE_D - G.P['thread_d']) / 2  # the board can move this far before the threads touch the bores
+SHIFT = (L.JACK_BORE_D - G.P['thread_d'] + BORE_TOL + BODY_TOL) / 2  # farthest the threads can move in the bores
+FIX_PLAY = (L.FIX_D - 3.0) / 2  # M3 screw, trial: the panel can sit this far off the rail centre
 SCREW_HEAD_D = 5.5      # trial
 PLUG_D, WIDE_PLUG_D = 8.0, 10.0  # trial
 SWEEP = 0.6             # trial allowance on plug diameters and positions, as on tzdm-ao
@@ -109,17 +110,18 @@ def evaluate(d: dict) -> list[tuple]:
     add('body to board top', 'Jack body to board edge, top and bottom', min(g[1] for g in gaps), BODY_TOL + EDGE_TOL, 0)
     add('pad to board edge', 'Pad copper to board edge (JLCPCB minimum 0.20)', min(min(edge_gap(s, d['board'])) for s in pad.values()), EDGE_TOL, 0.20)
     side, _ = edge_gap(('rect', *d['board']), d['panel'])
-    add('board to face', 'Board to panel side edge, jacks centred in their bores', side, EDGE_TOL, 0)
-    add('board to face, shifted', 'Same with the board pushed sideways by the bore play, reported only', side, EDGE_TOL + SHIFT, None)
+    add('board to face', 'Board to panel side edge, jacks centred (the 25.40 slot is 0.40 wider than the panel)', side, 2 * EDGE_TOL, -0.10)
+    add('board to face, shifted', 'Same, jacks pushed fully sideways, reported only', side, 2 * EDGE_TOL + SHIFT, None)
     lip = (d['panel'][3] - L.RAIL_OPENING) / 2
     rails = (-math.inf, lip, math.inf, lip + L.RAIL_OPENING)
-    add('board to rail', 'Board to rail lip, board shifted by the bore play', edge_gap(('rect', *d['board']), rails)[1], EDGE_TOL + SHIFT, 0)
-    add('body to rail', 'Jack body to rail lip, board shifted by the bore play', min(edge_gap(s, rails)[1] for s in body.values()), BODY_TOL + SHIFT, 0)
+    add('board to rail', 'Board to rail lip, jacks centred', edge_gap(('rect', *d['board']), rails)[1], EDGE_TOL + FIX_PLAY, 0)
+    add('board to rail, shifted', 'Same, jacks pushed fully up or down, reported only', edge_gap(('rect', *d['board']), rails)[1], EDGE_TOL + FIX_PLAY + SHIFT, None)
+    add('body to rail', 'Jack body to rail lip, jacks pushed fully up or down', min(edge_gap(s, rails)[1] for s in body.values()), BODY_TOL + FIX_PLAY + SHIFT, 0)
 
     add('nuts', f'Nut to nut (dia {G.P["nut_d"]:g} trial)', min(G.clearance(disc(a, G.P['nut_d']), disc(b, G.P['nut_d'])) for a, b in pairs), 2 * NUT_TOL, 0.5)
     add('plugs', f'Plug to plug (dia {PLUG_D:g} trial)', min(G.clearance(disc(a, PLUG_D), disc(b, PLUG_D)) for a, b in pairs), SWEEP, 0)
     add('screw to plug', f'Screw head (dia {SCREW_HEAD_D} trial) to plug (dia {PLUG_D:g})', min(G.clearance(s, disc(r, PLUG_D)) for s in screws for r in jacks), SWEEP, 0)
-    add('plug to face', f'Plug (dia {PLUG_D:g}) inside the panel side edge', min(edge_gap(disc(r, PLUG_D), d['panel'])[0] for r in jacks), SWEEP, 0)
+    add('plug to face', f'Plug (dia {PLUG_D:g}) inside the panel side edge', min(edge_gap(disc(r, PLUG_D), d['panel'])[0] for r in jacks), SWEEP + EDGE_TOL, 0)
     add('wide plugs', f'Plug to plug (dia {WIDE_PLUG_D:g}), reported only', min(G.clearance(disc(a, WIDE_PLUG_D), disc(b, WIDE_PLUG_D)) for a, b in pairs), SWEEP, None)
     add('screw to wide plug', f'Screw head to plug (dia {WIDE_PLUG_D:g}), reported only', min(G.clearance(s, disc(r, WIDE_PLUG_D)) for s in screws for r in jacks), SWEEP, None)
 
@@ -147,8 +149,8 @@ def report(d: dict, rows) -> str:
              '| Check | Nominal | Worst | Limit on worst |', '| --- | --- | --- | --- |',
              *(f'| {text} | {f(n)} | {f(w)} | {"none" if lim is None else f"{lim:.2f}"} |' for _, text, n, w, lim in rows), '',
              'Offsets and size errors are shown as negative numbers.', '',
-             f'Tolerances: jack body {BODY_TOL} per edge (drawing), board outline {EDGE_TOL} per edge (JLCPCB regular routing, ±0.2 per dimension, read '
-             f'2026-12-22), bore {BORE_TOL} on diameter, board shift in the bores {SHIFT:.2f}, plugs {SWEEP}, nut {NUT_TOL}. Nut, washer, screw head, plug and '
+             f'Tolerances: jack body {BODY_TOL} per edge (drawing), board and panel outline {EDGE_TOL} per edge (JLCPCB regular routing, ±0.2 per dimension, read '
+             f'2026-12-22), bore {BORE_TOL} on diameter, largest jack shift in the bores {SHIFT:.3f}, panel shift on M3 screws {FIX_PLAY:.2f}, plugs {SWEEP}, nut {NUT_TOL}. Nut, washer, screw head, plug and '
              'bore values are project trials without a supplier source.', '']
     return '\n'.join(lines)
 
@@ -178,7 +180,7 @@ def mutations(d):
     yield 'J1 raised 0.2', 'body to board top', move('J1', dy=-0.2)
     yield 'board 24.4 wide, as first planned', 'pad to board edge', change(d, board=(x0 + 0.2, y0, x1 - 0.2, y1))
     yield 'board 25.2 wide', 'board to face', change(d, board=(x0 - 0.2, y0, x1 + 0.2, y1))
-    yield 'board 21.8 high', 'board to rail', change(d, board=(x0, y0 - 0.1, x1, y1 + 0.1))
+    yield 'board 22.2 high', 'board to rail', change(d, board=(x0, y0 - 0.3, x1, y1 + 0.3))
     yield 'J1 raised 0.6', 'body to rail', move('J1', dy=-0.6)
     yield 'J3 raised 1.6', 'nuts', move('J3', dy=-1.6)
     yield 'J3 raised 1.5', 'plugs', move('J3', dy=-1.5)
