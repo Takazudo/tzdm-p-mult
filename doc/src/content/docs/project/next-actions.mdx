@@ -1,17 +1,25 @@
 ---
 title: "Next actions"
 description: "What is done, what is open, and what holds a prototype order."
-sidebar_position: 2
+sidebar_position: 5
 ---
 
-## The 1U and 3U boards are next
+## The digital design is complete
 
-The shared schematic, board tools, evidence and documentation site are in place. Each variant now needs its board, panel, checks and page. Progress is tracked in the [build epic](https://github.com/Takazudo/tzdm-p-mult/issues/1).
+Both boards, panels, 3D models, parts lists and checks are in the repository. The [build epic](https://github.com/Takazudo/tzdm-p-mult/issues/1) has the record.
 
 ## Holds before any prototype order
 
 | Hold | Settled by |
 | --- | --- |
 | Jack pad drills are held: the drawing callouts are not proven terminal sizes | Measure jacks from the fitted lot on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| Jack nut, washer and panel hole have no source; model values are trial values | Measure the supplied hardware |
+| 3U: only 0.035 mm is left after tolerances between a sleeve pad and the next jack body | Measure real jack bodies, then fit one board |
+| Jack nut, washer, plug and screw head sizes have no source; the checks use trial values | Measure the supplied hardware |
 | WQP518MA has no adopted order code | Choose a supplier and an exact orderable string |
+| Panel material and thickness are open; 1.6 mm FR-4 and 2.0 mm aluminium both leave enough thread | Choose with the panel artwork |
+| 3U: the centred fixing holes suit sliding nuts, not threaded strips on the usual grid | Check which rails the case uses |
+
+## Later work
+
+- Panel artwork. On the 3U it must show where group A ends and group B starts.
+- Deployment of this documentation site.

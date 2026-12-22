@@ -1,0 +1,28 @@
+---
+title: "How to use it"
+description: "Patching, what a passive multiple cannot do, and hand assembly."
+sidebar_position: 2
+---
+
+## Patch one source into any jack of a group
+
+All four jacks of a group are the same point. Plug the source into any one of them and take up to three copies from the others. On the 3U module, groups A and B are separate, so each can carry its own signal.
+
+- **Never connect two outputs to one group.** They would drive each other, and nothing in the module limits the current. To combine signals, use a mixer.
+- **Watch pitch CV.** Every input loads the source, so the voltage drops slightly with each copy ([worked numbers](/docs/architecture/#unbuffered-copies-load-the-source)). Use a buffered multiple when tuning drifts.
+- **Use slim plugs.** The checks assume 8 mm plug barrels. On the 1U, plugs wider than about 9.4 mm may not fit one above the other.
+- Gates, triggers, clocks, audio and modulation are fine.
+
+## Assemble by hand, with the panel fitted before soldering
+
+This order follows from the design. Nobody has built a board yet, and the [holds](/docs/project/next-actions/#holds-before-any-prototype-order) come first.
+
+1. Put every jack into the board from the front. Do not solder.
+2. Lower the panel over all jack threads and fit the washers and nuts finger tight. Centre the jacks in the panel holes: the holes leave about 0.3 mm of play, and an off-centre board can touch a rail or stick out past the panel.
+3. Check that every jack sits flat on the board, that the panel is parallel to it, and that the board does not show beside the panel.
+4. Solder one terminal of each jack from the rear, and check the alignment again.
+5. Solder the remaining terminals from the rear with little solder. Some signal pads are only about 0.3 mm from a ground pad, and a solder bridge there shorts the whole group.
+6. Tighten the nuts.
+7. With a multimeter, check that the four tips of a group are connected, that no tip is connected to a sleeve, and on the 3U that group A is not connected to group B.
+
+Soldering the jacks before the panel is fitted can leave them out of line with the panel holes.

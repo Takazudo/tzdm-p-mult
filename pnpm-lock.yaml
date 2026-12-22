@@ -14,6 +14,12 @@ importers:
       '@takazudo/zudo-circuit-doc':
         specifier: 0.5.0
         version: 0.5.0(patch_hash=a5c796fceac855c2c1bc78aada9f5d71ce106a978fd091dcb14b00bce0da9a24)(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc@15.0.1(@takazudo/zfb-md-wasm@8.1.2)(@takazudo/zfb-runtime@8.1.2(@takazudo/zfb@8.1.2))(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc-history-server@15.0.1)(@types/node@22.20.8)(diff@9.0.0)(zod@4.6.7))
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      three:
+        specifier: 0.180.0
+        version: 0.180.0
 
   doc:
     dependencies:
@@ -812,6 +818,9 @@ packages:
 
   stringify-entities@4.0.5:
     resolution: {integrity: sha512-jNuI2fNNw5ecxrWmgm90R3iH0Kc/94AQwoQWoSUYphWzvmUA2pjFG34H56Z7Z3FkvH3FpYwwewKAa97oQnPFhw==}
+
+  three@0.180.0:
+    resolution: {integrity: sha512-o+qycAMZrh+TsE01GqWUxUIKR1AL0S8pq7zDkYOQw8GqfX8b8VoCKYUoHbhiX5j+7hr8XsuHDVU6+gkQJQKg9w==}
 
   three@0.185.1:
     resolution: {integrity: sha512-5aojFCXKwnjBRZvUnt3WFfEcvUJgkN5LlijRFN95hMy8WVkG4I0QNcJE+OuWvuJ0bOdStrbfXn0pkd6/QyiAlg==}
@@ -1629,6 +1638,8 @@ snapshots:
     dependencies:
       character-entities-html4: 2.1.0
       character-entities-legacy: 3.0.0
+
+  three@0.180.0: {}
 
   three@0.185.1: {}
 
