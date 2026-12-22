@@ -1,0 +1,114 @@
+"""Check exactly what the built site publishes. Run after `pnpm build`; --self-test proves the rejections."""
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+import tempfile
+
+SITE = 'https://tzdm-p-mult.zudolab.dev/'
+CONTENT = Path('doc/src/content/docs')
+FIXED = {'404.html', 'index.html', '__zfb/routes.json', 'llms.txt', 'llms-full.txt', 'search-index.json', 'robots.txt',
+         'theme-packs/index.json', 'theme-packs/graphite/meta.json', 'theme-packs/graphite/pack.css'}
+BUNDLE = re.compile(r'assets/(islands[-.\w]*|styles)-[a-z0-9]{8}\.(js|mjs|wasm|css)')
+DENIED = re.compile(rb'/workspace/|/Users/|/home/(?!runner/\.cargo/)|ghp_[a-zA-Z0-9]{30}|PRIVATE KEY')
+PRIVATE_LINK = re.compile(rb'/docs/claude/|/files/|@[\w.-]+\.(?:com|dev)\b')
+
+
+class Page(HTMLParser):
+    def __init__(self, name):
+        super().__init__()
+        self.name, self.ids, self.canonical = name, set(), None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            if attrs['id'] in self.ids:
+                sys.exit(f"Duplicate id {attrs['id']} in {self.name}")
+            self.ids.add(attrs['id'])
+        if tag == 'link' and attrs.get('rel') == 'canonical':
+            self.canonical = attrs['href']
+
+
+def routes():
+    """Every authored or generated page, except zudo-doc's ignored claude* resource folders."""
+    out = set()
+    for page in CONTENT.rglob('*.md*'):
+        parts = page.relative_to(CONTENT).with_suffix('').parts
+        if not parts[0].startswith('claude'):
+            out.add('/'.join(('docs', *(parts[:-1] if parts[-1] == 'index' else parts), 'index.html')))
+    return out
+
+
+def files(folder):
+    for path in sorted(folder.rglob('*')):
+        if path.is_symlink():
+            sys.exit(f'Link in {folder}: {path}')
+        if path.is_file():
+            yield path.relative_to(folder).as_posix(), path.read_bytes()
+
+
+def check(root=Path('doc/dist'), public=Path('doc/public')):
+    allowed = {a['path'] for a in json.loads(Path('circuit/publication/assets.json').read_text())['assets']}
+    published = dict(files(public))
+    if extra := set(published) - allowed:
+        sys.exit(f'Unlisted public asset {sorted(extra)}')
+    for name, data in published.items():
+        if match := re.fullmatch(r'img/([\w-]+)/layout\.svg', name):
+            variant = match[1]
+            source = Path(f'hardware/{variant}/cad/drawings/{variant}-assembly.svg')
+            if not source.exists() or source.read_bytes() != data:
+                sys.exit(f'Public asset {name} differs from {source}')
+    missing = FIXED | routes() | set(published)
+    for name, data in files(root):
+        if name in published and data != published[name]:
+            sys.exit(f'Built asset {name} differs from doc/public')
+        if name in missing:
+            missing.remove(name)
+        elif not BUNDLE.fullmatch(name):
+            sys.exit(f'Unexpected output {name}')
+        if DENIED.search(data) or (name.endswith(('.html', '.json', '.txt')) and PRIVATE_LINK.search(data)):
+            sys.exit(f'Denied bytes in {name}')
+        if name.endswith('index.html'):
+            page = Page(name)
+            page.feed(data.decode())
+            if page.canonical != SITE + name.removesuffix('index.html'):
+                sys.exit(f'Invalid canonical {page.canonical} in {name}')
+    if missing:
+        sys.exit(f'Missing output {sorted(missing)}')
+
+
+def self_test():
+    page = 'docs/project/index.html'
+    faults = {
+        'an unlisted public file': ('Unlisted public asset', lambda r, p: (p / 'stray.glb').write_bytes(b'glTF')),
+        'an unexpected built file': ('Unexpected output', lambda r, p: (r / 'stray.glb').write_bytes(b'glTF')),
+        'a changed built asset': ('differs from doc/public', lambda r, p: (r / 'favicon.svg').write_bytes(b'<svg/>')),
+        'a local path': ('Denied bytes', lambda r, p: (r / page).write_bytes((r / page).read_bytes() + b'/Users/x')),
+        'a missing page': ('Missing output', lambda r, p: (r / page).unlink()),
+        'a foreign canonical link': ('Invalid canonical', lambda r, p: (r / page).write_text(re.sub(
+            r'<link[^>]*canonical[^>]*>', '<link rel="canonical" href="https://example.org/">', (r / page).read_text()))),
+    }
+    for label, (want, mutate) in faults.items():
+        with tempfile.TemporaryDirectory() as tmp:
+            root, public = Path(tmp) / 'dist', Path(tmp) / 'public'
+            shutil.copytree('doc/dist', root)
+            shutil.copytree('doc/public', public)
+            mutate(root, public)
+            try:
+                check(root, public)
+            except SystemExit as error:
+                if want not in str(error):
+                    sys.exit(f'Self-test: {label} failed for the wrong reason: {error}')
+                print(f'PASS rejects {label}')
+            else:
+                sys.exit(f'Self-test: {label} was not rejected')
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['--self-test']:
+        self_test()
+    else:
+        check()
+        print('PASS published files, routes, canonical links, IDs and denied bytes')

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "generator_specs": [],
+  "assertions": {
+    "orderable_lines": 1,
+    "fitted_lines": 1,
+    "dnp_or_hand_fit_lines": 0,
+    "fitted_placements": 12,
+    "dnp_placements": 0
+  },
+  "exclusions": [],
+  "lines": [
+    {
+      "line_id": "line-wqp518ma",
+      "mpn": "WQP518MA",
+      "manufacturer": "Qingpu",
+      "lcsc": "",
+      "package": "3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT)",
+      "dnp": false,
+      "owner_skill": "component-qingpu-wqp518ma",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "3.5 mm panel jack",
+      "placements": [
+        {
+          "board": "tzdm-p-mult-1u",
+          "refdes": "J1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-p-mult-1u",
+          "refdes": "J2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-p-mult-1u",
+          "refdes": "J3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-p-mult-1u",
+          "refdes": "J4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-p-mult-3u",
+          "refdes": "J1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-p-mult-3u",
+          "refdes": "J2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-p-mult-3u",
+          "refdes": "J3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-p-mult-3u",
+          "refdes": "J4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-p-mult-3u",
+          "refdes": "J5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-p-mult-3u",
+          "refdes": "J6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-p-mult-3u",
+          "refdes": "J7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-p-mult-3u",
+          "refdes": "J8",
+          "dnp": false
+        }
+      ]
+    }
+  ]
+}

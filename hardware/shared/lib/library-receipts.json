@@ -1,0 +1,24 @@
+{
+  "source": {
+    "repository": "https://github.com/Takazudo/tzdm-ao",
+    "commit": "ba6106f16a77505a587bb8daa672a2745f8407d5"
+  },
+  "files": {
+    "tzdm-p-mult.kicad_sym": {
+      "sha256": "5beb1f13435f6f103e1046d3e8877d2ad0420310ae67d2ac159302c0a222860a",
+      "from": "hardware/shared/lib/tzdm-ao.kicad_sym",
+      "source_sha256": "46b79ca8fd4e133f3da3645b0ea382031167197139a16029744c04c0c6d2fca0",
+      "change": "library name only"
+    },
+    "tzdm-p-mult.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": {
+      "sha256": "a8a0893b6355e4c60e93b8e1997268b813938e8cc1a60592d45dc5458eb88e95",
+      "from": "hardware/shared/lib/tzdm-ao.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod",
+      "source_sha256": "5c38448a4f0caa6498a1adb3438111489013654aa436b8e20156e97e3933f2c3",
+      "change": "library name only"
+    },
+    "tzdm-p-mult.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
+      "sha256": "3175bc64aadd7ba5edb0d4dccf5c01e939f84abcef75c90c3e545caf4c93cfde",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    }
+  }
+}

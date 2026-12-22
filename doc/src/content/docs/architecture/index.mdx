@@ -1,0 +1,38 @@
+---
+title: "Architecture"
+description: "Nets, groups and loading of the passive multiple."
+sidebar_position: 1
+---
+
+## Each group of four tips is one net
+
+```mermaid
+flowchart LR
+  subgraph B["Group B: 3U only"]
+    J5((J5)) --- TB["/B/TIP"]
+    J6((J6)) --- TB
+    TB --- J7((J7))
+    TB --- J8((J8))
+  end
+  subgraph A["Group A: 1U and 3U"]
+    J1((J1)) --- TA["/A/TIP"]
+    J2((J2)) --- TA
+    TA --- J3((J3))
+    TA --- J4((J4))
+  end
+```
+
+| Net | 1U pins | 3U pins | Note |
+| --- | --- | --- | --- |
+| `/A/TIP` | J1.T, J2.T, J3.T, J4.T | J1.T, J2.T, J3.T, J4.T | Signal of group A |
+| `/B/TIP` | none | J5.T, J6.T, J7.T, J8.T | Signal of group B, not connected to A |
+| `GND` | J1.S to J4.S | J1.S to J8.S | Sleeves, shared by both groups |
+| none | every TN | every TN | Switch contacts are explicit no-connects |
+
+There is no normalling between jacks or groups, no power connector and no other electrical part. One schematic sheet with four jacks is used once on the 1U board and twice on the 3U board.
+
+## Unbuffered copies load the source
+
+Every input connected to a group loads the same source. With a 1 kΩ source output and 100 kΩ inputs, the voltage drops by 1 / 101 = 1.0 % with one load, and by 1 / 34.3 = 2.9 % with three. Gates, triggers and audio tolerate that; pitch CV may need a buffered multiple.
+
+Never connect two outputs to one group. Nothing in the module limits the current between them.
