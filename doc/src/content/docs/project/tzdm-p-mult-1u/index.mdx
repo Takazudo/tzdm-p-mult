@@ -10,14 +10,14 @@ Passive multiple for Intellijel 1U: one group of four connected jacks. Patch a s
 
 | Item | Value |
 | --- | --- |
-| Panel | 25.00 × 39.65 mm, mechanical only, no artwork yet |
+| Panel | 25.00 × 39.65 mm, 2.0 mm black anodised aluminium, white print |
 | Board | 24.8 × 21.6 mm, 2 layers, 1.6 mm |
 | Depth behind the panel | 12.5 mm nominal, 12.8 mm worst case |
 | Parts | 4 × Qingpu WQP518MA, hand-soldered from the rear |
-| Fixing | One Ø3.2 mm hole at the top and one at the bottom, X 12.58 mm |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 | Power | None |
 
-The 25.00 mm width is a project choice, because Doepfer's width table has no 5HP row. At this width one screw per edge is enough. X 12.58 mm is the position on the 5.08 mm rail grid nearest the panel centre.
+The 25.00 mm width is a project choice, because Doepfer's width table has no 5HP row.
 
 ## Layout: sleeve terminals face inward
 
@@ -30,6 +30,12 @@ The right column sits 2.1 mm lower, so the sleeve pads of the two columns pass e
 | `/A/TIP` | J1.T, J2.T, J3.T, J4.T | 0.8 mm tracks on the rear |
 | `GND` | J1.S, J2.S, J3.S, J4.S | Copper pour on both sides |
 | none | J1.TN, J2.TN, J3.TN, J4.TN | Switch contacts, deliberately open |
+
+## Black panel with white print
+
+![Front panel of tzdm-p-mult-1u: white lines run round the parts and along the signal path on black metal](/img/tzdm-p-mult-1u/panel.svg)
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). All four jacks are linked, so all nuts are black. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-p-mult/tree/main/hardware/tzdm-p-mult-1u). **No panel has been made.**
 
 ## 3D view
 
@@ -57,7 +63,6 @@ Worst case includes the ±0.15 mm jack body and ±0.2 mm board and panel outline
 | Board to rail lip, jacks pushed fully up or down | 0.45 | −0.18 |
 | Between Ø8 mm plugs | 2.0 | 1.4 |
 | Between Ø10 mm plugs | 0.0 | −0.6 |
-| Thread left in front of the nut, 1.6 mm FR-4 panel | 1.80 | 1.39 |
 | Thread left in front of the nut, 2.0 mm aluminium panel | 1.40 | 1.05 |
 
 - **Plugs wider than about 9.4 mm may not fit side by side in one column.**
@@ -70,4 +75,4 @@ The [full fit report](https://github.com/Takazudo/tzdm-p-mult/blob/main/hardware
 - **Jack holes.** The drill sizes are held until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
 - **Nut, washer and terminals.** Their sizes have no supplier source. The nut (Ø8 × 1.8 mm) and washer (0.3 mm) are trial values.
 - **Screw head and plugs.** Ø5.5 mm and Ø8 mm are trial values.
-- **Panel material.** Not final. The thread length is checked for both options above.
+- **Panel maker.** Metal beside the screw slots, print and tolerances are [open](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered).

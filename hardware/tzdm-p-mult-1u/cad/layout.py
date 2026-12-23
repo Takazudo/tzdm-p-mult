@@ -5,15 +5,16 @@ Front view in millimetres: origin at the panel's top-left corner, X right, Y dow
 VARIANT = 'tzdm-p-mult-1u'
 REVISION = '0.1'
 
-# Intellijel 1U technical specifications (as read for tzdm-ao): 39.65 face, dia 3.2 fixing holes 3.0 from the top and
-# bottom edges, the first 7.5 from the left edge, 22.5 between the rail lips.
+# Intellijel 1U technical specifications (as read for tzdm-ao): 39.65 face, screws 3.0 from the top and bottom edges,
+# 22.5 between the rail lips.
 PANEL_H = 39.65
 RAIL_OPENING = 22.5
-FIX_D = 3.2
-FIX_Y = (3.0, PANEL_H - 3.0)
-FIX_X0, HP = 7.5, 5.08
+HP = 5.08
 PANEL_W = 25.00           # 5HP. Project choice: Doepfer's width table has no 5HP row (4HP 20.00, 6HP 30.00)
-FIX_X = FIX_X0 + HP       # the grid position nearest the panel centre, so one screw per edge holds the panel evenly
+# M3 slots, long side across the panel: https://tzdm.zudolab.dev/docs/architecture/panels/
+# Top right and bottom left; logo and name use the other two corners.
+FIX_L, FIX_D = 5.7, 3.2
+FIX = ((PANEL_W - 3.505, 3.0), (3.505, PANEL_H - 3.0))
 
 BOARD_W, BOARD_H = 24.80, 21.60
 BOARD_X = (PANEL_W - BOARD_W) / 2
@@ -35,7 +36,7 @@ JACKS = {
 JACK_BORE_D = 6.6         # thread dia 6 +/-0.15, as on tzdm-ao
 
 BOARD_T = 1.6
-PANEL_T = 1.6             # the modelled panel; the 2.0 aluminium option is reported by test/check_fit.py
+PANEL_T = 2.0             # black anodised aluminium
 
 # Rear copper: both tip pads of a column are joined along the board edge, and the columns through the free centre lane.
 _TIP = 4.92
