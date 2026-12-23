@@ -128,7 +128,7 @@ def main() -> int:
     if a.mutate:
         for label, (pattern, change) in MUTATIONS.items():
             with tempfile.TemporaryDirectory() as d:
-                shutil.copytree(REPO / 'hardware', Path(d) / 'hardware')
+                shutil.copytree(REPO / 'hardware', Path(d) / 'hardware', ignore=shutil.ignore_patterns('*.lck'))
                 sheet = Path(d) / f'hardware/shared/{spec.SHEET}.kicad_sch'
                 sheet.write_text(change(sheet.read_text()))
                 found = [e for e in check(Path(d), Path(d), erc_too=False) if re.search(pattern, e)]
