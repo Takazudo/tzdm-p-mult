@@ -7,7 +7,6 @@ import { zudoDoc } from "@takazudo/zudo-doc/config";
 // esbuild with `--platform=neutral`, a graph the circuit config never joins.
 const site = zudoDoc({
   siteName: "tzdm-p-mult",
-  // Planned address. The site is not deployed.
   siteUrl: "https://tzdm-p-mult.zudolab.dev",
   siteDescription: "Passive multiple for Intellijel 1U (one group of four jacks) and Eurorack 3U (two groups of four). Digital design; physical fit not checked.",
   trailingSlash: true,

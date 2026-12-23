@@ -26,6 +26,10 @@ pnpm-debug.log*
 
 visual-results/
 
+# Static deployment output
+.cloudflare/
+.wrangler/
+
 # KiCad local state and generator caches
 *.kicad_prl
 ~*.lck

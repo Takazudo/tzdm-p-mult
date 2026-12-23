@@ -9,7 +9,7 @@ Passive multiple for Takazudo Modular (tzdm), in two variants:
 
 The digital design is complete and on physical hold: nothing is ordered, built or measured.
 
-- [Project documentation](doc/src/content/docs/project/index.mdx) (site planned at tzdm-p-mult.zudolab.dev, not deployed)
+- [Project documentation](doc/src/content/docs/project/index.mdx) (site address: tzdm-p-mult.zudolab.dev, not live yet; see [deployment](circuit/WORKFLOW.md#deployment))
 - [Shared hardware and tools](hardware/shared/README.md)
 - [Workflow](circuit/WORKFLOW.md)
 
