@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "central": "https://github.com/Takazudo/tzdm-central",
+  "commit": "dd509f2f5a1a166d0414fc0d5d9ae257ca2f2a7a",
+  "parts": [
+    {
+      "manufacturer": "Qingpu",
+      "mpn": "WQP518MA",
+      "record": "rec-wqp518ma",
+      "facts": {
+        "body": {
+          "digest": "9b212328e9f25d84",
+          "conditions": "Nut, washer and panel hole are not on the drawing; panel thickness range unknown."
+        },
+        "exact-identity": {
+          "digest": "c6f29d400a32da4d",
+          "conditions": "No manufacturer-hosted part list."
+        },
+        "manufacturer": {
+          "digest": "f06cb4b717c3f681",
+          "conditions": "Title block names Wenzhou Qingpu Electronics Co., Ltd; the spec string \"Qingpu\" is retained for inventory parity."
+        },
+        "panel-hardware": {
+          "digest": "7dc26b9f92d10e1b",
+          "conditions": "Needed for panel fit. Nut and washer sections in the models are trial values."
+        },
+        "pinout": {
+          "digest": "4361f161dab2707c",
+          "conditions": "From the SCHEMATIC and PCB LAYOUT figures of the mirror drawing."
+        },
+        "rating": {
+          "digest": "8362d1d8bd221e5c",
+          "conditions": "Drawing SPECIFICATION list."
+        },
+        "sleeve-tab": {
+          "digest": "41043608029513dd",
+          "conditions": "Front view of src-wqp518ma-drawing (manufacturer mirror), PDF index 0: the sleeve terminal (1) at the body bottom face before its bend. The section at the PCB plane is not dimensioned."
+        },
+        "terminals": {
+          "digest": "b39fb159c8dc964b",
+          "conditions": "PCB LAYOUT (TOP VIEW) callouts, src-wqp518ma-drawing PDF index 0 (same numbers on the corroborating src-wqp518ma-drawing-tayda copy). The drawing does not say whether they are terminal sections or board openings. The front view dimensions the sleeve tab as 0.8 wide where the pin-1 callout is 1.3, and the side view draws terminals 2/3 about 0.25 thick (scaled, undimensioned) where the callouts are 0.6/0.5, so the callouts are not usable as guaranteed maximum blade sizes. Long side drawn tangential (perpendicular to the pin row). Fit decided by the bench measurement on the tzdm-ao coupon hardware/coupons/wqp518ma-fit."
+        }
+      },
+      "not_copied": []
+    }
+  ],
+  "deviations": []
+}
