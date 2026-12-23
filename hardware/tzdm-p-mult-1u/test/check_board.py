@@ -21,7 +21,7 @@ import layout as L  # noqa: E402
 import verify  # noqa: E402
 
 SOURCES = {'layout.py', 'panel.py', 'build.py', 'width_study.py', 'fp-lib-table', 'sym-lib-table'}
-PUBLIC = Path(f'doc/public/img/{L.VARIANT}')
+PUBLIC = Path(f'doc/public/img/{L.VARIANT}/layout.svg')
 
 
 def fail(*lines):
@@ -30,7 +30,7 @@ def fail(*lines):
 
 def outputs(root: Path) -> dict[str, bytes]:
     cad = root / 'hardware' / L.VARIANT / 'cad'
-    files = [p for d in (cad, root / PUBLIC) for p in d.rglob('*')
+    files = [p for p in [*cad.rglob('*'), root / PUBLIC]
              if p.is_file() and p.name not in SOURCES and p.suffix not in ('.kicad_prl', '.lck')]
     return {p.relative_to(root).as_posix(): p.read_bytes() for p in files}
 
