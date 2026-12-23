@@ -16,5 +16,7 @@ pnpm build
 pnpm check:site
 python3 verification/publication.py
 python3 verification/publication.py --self-test
+pnpm exec cf deploy ./doc/dist --dry-run --no-provision
+diff -qr doc/dist .cloudflare/output/v1/workers/default/assets
 test -z "$(git status --porcelain -- circuit/generated doc/src/content/docs/components)" || { echo 'FAIL generated pages differ from the committed ones'; exit 1; }
 echo 'PASS offline checks'

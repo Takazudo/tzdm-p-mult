@@ -372,3 +372,17 @@ Keep routine tool chatter out of the report. Update next actions when the projec
 After a board or panel change, rebuild the variant with its `cad/build.py`, then run `pnpm viewer:pin` and `python3 verification/bom_pages.py`, and review the diff.
 
 `hardware/shared/gen/spec.py` is the only circuit source. Each variant owns its board geometry in `hardware/<variant>/cad/layout.py`. The jack pad drills are held; see the `component-qingpu-wqp518ma` record. Every board is digital work on physical hold: no check here is a fit or bench result.
+
+## Deployment
+
+The site goes to a static Cloudflare Worker named `tzdm-p-mult`, at <https://tzdm-p-mult.zudolab.dev>. This is the same rule as tzdm-ao: Worker name and subdomain both equal the repository name.
+
+Every push to `main` runs the `production` job in `.github/workflows/docs.yml`, once these exist:
+
+| Where | Setting |
+| --- | --- |
+| GitHub environment `tzdm-p-mult-docs-production`, limited to `main` | Secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Use an account token with Workers Scripts edit only, without zone or DNS access |
+| GitHub repository variable | `P_MULT_PRODUCTION_ENABLED` = `true` |
+| Cloudflare Worker `tzdm-p-mult`, custom domain | `tzdm-p-mult.zudolab.dev`, added by hand after the first deployment creates the Worker |
+
+The first run fails at the public site check until the domain is attached; run the workflow again afterwards. `bash verification/smoke.sh` compares the live site with a build of the same commit. To stop publishing, set the variable to `false`, then restore an earlier version in the Worker's deployments.
