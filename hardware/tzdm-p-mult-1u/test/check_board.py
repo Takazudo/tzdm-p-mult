@@ -37,7 +37,7 @@ def outputs(root: Path) -> dict[str, bytes]:
 
 def rebuild(work: Path, edit=lambda source: source) -> Path:
     """Fresh build in a copy of the hardware folder, with every generated file removed first."""
-    shutil.copytree(ROOT / 'hardware', work / 'hardware')
+    shutil.copytree(ROOT / 'hardware', work / 'hardware', ignore=shutil.ignore_patterns('*.lck'))
     cad = work / 'hardware' / L.VARIANT / 'cad'
     for name in ('drawings', 'fab', 'assembly'):
         shutil.rmtree(cad / name, ignore_errors=True)

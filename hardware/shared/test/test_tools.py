@@ -92,7 +92,7 @@ def main() -> int:
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as d:
         work = a.keep or Path(d) / 'work'
-        shutil.copytree(ROOT / 'hardware', work / 'hardware')
+        shutil.copytree(ROOT / 'hardware', work / 'hardware', ignore=shutil.ignore_patterns('*.lck'))
         sys.path.insert(0, str(work / 'hardware/shared/gen'))
         import board_tools
         import exports

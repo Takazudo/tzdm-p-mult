@@ -25,7 +25,7 @@ def tree(cad: Path) -> set[str]:
 def main() -> int:
     committed = REPO / 'hardware' / VARIANT / 'cad'
     with tempfile.TemporaryDirectory() as d:
-        shutil.copytree(REPO / 'hardware', Path(d) / 'hardware')
+        shutil.copytree(REPO / 'hardware', Path(d) / 'hardware', ignore=shutil.ignore_patterns('*.lck'))
         cad = Path(d) / 'hardware' / VARIANT / 'cad'
         for name in tree(cad) - SOURCES:
             (cad / name).unlink()
