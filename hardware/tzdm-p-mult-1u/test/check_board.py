@@ -20,7 +20,7 @@ import exports as X  # noqa: E402
 import layout as L  # noqa: E402
 import verify  # noqa: E402
 
-SOURCES = {'layout.py', 'build.py', 'width_study.py', 'fp-lib-table', 'sym-lib-table'}
+SOURCES = {'layout.py', 'panel.py', 'build.py', 'width_study.py', 'fp-lib-table', 'sym-lib-table'}
 PUBLIC = Path(f'doc/public/img/{L.VARIANT}')
 
 

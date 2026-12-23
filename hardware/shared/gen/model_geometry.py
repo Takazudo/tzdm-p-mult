@@ -173,17 +173,23 @@ def wrl() -> str:
     return '\n'.join(out) + '\n'
 
 
-def write_glb(board: Path, panel: Path, out: Path, jacks: dict[str, tuple[float, float, float]], board_t: float,
-              panel_t: float, limit=5_000_000) -> None:
+def write_glb(board: Path, panel: list | Path, out: Path, jacks: dict[str, tuple[float, float, float]], board_t: float,
+              panel_t: float, limit=5_000_000, nuts: dict[str, tuple] | None = None) -> None:
     """Board, panel, jacks and trial hardware in one GLB. jacks: {ref: (x, y, rotation)} in KiCad board coordinates;
     board and panel files must share those coordinates. Frame: metres, x right, y out of the board front, z = KiCad y.
-    Part nodes are named REF~feature~group~fidelity."""
+    Part nodes are named REF~feature~group~fidelity.
+
+    panel: meshes in this frame, or the file of a bare panel. nuts: colours of the dress nuts by reference."""
     import numpy as np
     import trimesh
     scene = trimesh.Scene()
     front = P['body_depth']  # the jack bodies seat on the panel rear
     with tempfile.TemporaryDirectory() as d:
         for name, pcb, lift in (('board', board, 0.0), ('panel', panel, board_t + front)):
+            if isinstance(pcb, list):        # metal and print of the finished panel, from hardware/shared/panel
+                for mesh in pcb:
+                    scene.add_geometry(mesh, geom_name=name)
+                continue
             glb = Path(d) / f'{name}.glb'
             subprocess.run(['kicad-cli', 'pcb', 'export', 'glb', '-f', '--no-components', '--include-pads', '--include-soldermask',
                             '--include-silkscreen', '-o', str(glb), str(pcb)], check=True, capture_output=True)
@@ -195,7 +201,7 @@ def write_glb(board: Path, panel: Path, out: Path, jacks: dict[str, tuple[float,
             ring = polygon(place(f['shape'], x, y, rot))
             v = np.array([(px, board_t + h, py) for h in f['h'] for px, py in ring]) / 1000
             mesh = trimesh.Trimesh(vertices=v, faces=np.array(prism_faces(len(ring))), process=False)
-            mesh.visual.vertex_colors = np.tile((*COLOURS.get(f['name'], TERMINAL), 255), (len(v), 1))
+            mesh.visual.vertex_colors = np.tile((*(((nuts or {}).get(ref) if f['name'] == 'nut' else None) or COLOURS.get(f['name'], TERMINAL)), 255), (len(v), 1))
             name = f'{ref}~{f["name"]}~{group}~{f["fid"]}'
             scene.add_geometry(mesh, geom_name=name, node_name=name)
     data = scene.export(file_type='glb')

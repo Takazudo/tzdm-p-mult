@@ -10,15 +10,15 @@ Eurorack 3U passive multiple with two separate groups of four connected jacks. P
 
 | Item | Value |
 | --- | --- |
-| Panel | 9.80 × 128.50 mm (2HP), drawn 1.6 mm thick |
+| Panel | 9.80 × 128.50 mm (2HP), 2.0 mm black anodised aluminium, white print |
 | Board | 9.0 × 109.8 mm, 2 layers, 1.6 mm |
 | Jacks | 8 × Qingpu WQP518MA, 13.68 mm apart |
 | Depth behind the panel | 12.5 mm nominal |
-| Fixing | One M3 hole at the top and one at the bottom, Ø3.2 mm, centred |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 
 ![Front and rear view of the board with group A on the upper four jacks and group B on the lower four](/img/tzdm-p-mult-3u/layout.svg)
 
-The bare panel does not show where group A ends and group B starts. The later panel artwork must solve that. The board marks the groups on its rear side.
+The lines on the panel join the four jacks of a group, and the gap in the middle separates A from B. The board marks the groups on its rear side.
 
 ## The two groups share only ground
 
@@ -30,6 +30,12 @@ The bare panel does not show where group A ends and group B starts. The later pa
 | none | Every switch contact (TN) |
 
 Each tip net is one 0.8 mm track on the rear copper. Ground fills both sides. See [architecture](/docs/architecture/) for loading.
+
+## Black panel with white print
+
+![Front panel of tzdm-p-mult-3u: white lines run round the parts and along the signal path on black metal](/img/tzdm-p-mult-3u/panel.svg)
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). The four jacks of a group are linked, so all nuts are black. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-p-mult/tree/main/hardware/tzdm-p-mult-3u). **No panel has been made.**
 
 ## 3D view
 
@@ -58,17 +64,13 @@ The sleeve pad of each jack sits just below the body of the jack above. It needs
 | Rebuild | Board, panel, drawings, review files, parts list and 3D model are identical |
 | Body to panel side | 0.40 mm, 0.15 mm left after tolerances |
 | Thread in the panel hole (Ø6.6 mm) | 0.30 mm radial, 0.075 mm left after tolerances |
-| Thread in front of the nut | 1.8 mm with a 1.6 mm FR-4 panel, 1.4 mm with 2.0 mm aluminium |
+| Thread in front of the nut | 1.4 mm |
 | Ø8 mm plugs | 5.68 mm apart in the column, 2.16 mm to the same module next door |
 | Ø10 mm plugs, reported only | 3.68 mm apart in the column, 0.16 mm to the same module next door |
 
 The checks also reject 19 deliberate faults, such as a bridge between the groups or two jacks 0.1 mm closer. Nut, washer, screw head and plug sizes are trial values without a source.
 
-## The centred fixing holes suit sliding nuts
-
-[Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm) give the 9.80 mm width, the Ø3.2 mm holes and their height. The drawing puts the first hole 7.5 mm from the left edge and further holes on a 5.08 mm grid, but it does not say where a 2HP hole goes. At 7.5 mm only 0.7 mm of panel would remain beside the hole, and the screw head would hang over the edge.
-
-A centred hole is 2.48 mm from the nearest grid position. It works with sliding nuts, but it does not line up with a threaded strip when the neighbouring modules follow the grid.
+The 9.80 mm width comes from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
 
 ## Holds
 
@@ -77,5 +79,4 @@ A centred hole is 2.48 mm from the nearest grid position. It works with sliding 
 | Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
 | 0.035 mm left between a sleeve pad and the next body | Measure real jack bodies, then fit one board |
 | Nut, washer, screw head and plug sizes | Measure the real parts |
-| Panel material and thickness | Choose with the panel artwork |
-| Rail type | Check that the case uses sliding nuts |
+| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |

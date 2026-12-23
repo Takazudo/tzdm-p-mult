@@ -9,14 +9,13 @@ REVISION = 'r1'
 GROUPS = {'A': ('J1', 'J2', 'J3', 'J4'), 'B': ('J5', 'J6', 'J7', 'J8')}
 
 # Doepfer A-100 construction details (https://doepfer.de/a100_man/a100m_e.htm): 2HP face width, 3U height,
-# hole diameter and hole Y. The page gives no hole X for 2HP; centred is a project choice.
+# hole diameter and hole Y.
 HP = 2
 HP_PITCH = 5.08
 PANEL_W, PANEL_H = 9.80, 128.50
-PANEL_T = 1.6                       # drawn thickness; 2.0 aluminium is checked as well
-PANEL_THICKNESSES = (1.6, 2.0)
-FIX_D = 3.2
-FIX = {'H1': (PANEL_W / 2, 3.0), 'H2': (PANEL_W / 2, 125.5)}
+PANEL_T = 2.0                       # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
+FIX_L, FIX_D = 5.7, 3.2             # M3 slots, long side across the panel
+FIX = {'H1': (6.295, 3.0), 'H2': (3.505, 125.5)}   # top right and bottom left; logo and name use the other two corners
 JACK_BORE_D = 6.6                   # as tzdm-ao: thread 6.0 +/-0.15
 
 BOARD_T = 1.6
