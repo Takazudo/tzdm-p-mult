@@ -377,12 +377,12 @@ After a board or panel change, rebuild the variant with its `cad/build.py`, then
 
 The site goes to a static Cloudflare Worker named `tzdm-p-mult`, at <https://tzdm-p-mult.zudolab.dev>. This is the same rule as tzdm-ao: Worker name and subdomain both equal the repository name.
 
-Every push to `main` runs the `production` job in `.github/workflows/docs.yml`, once these exist:
+Every push to `main` runs the `production` job in `.github/workflows/docs.yml`. It uses:
 
 | Where | Setting |
 | --- | --- |
 | GitHub environment `tzdm-p-mult-docs-production`, limited to `main` | Secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Use an account token with Workers Scripts edit only, without zone or DNS access |
 | GitHub repository variable | `P_MULT_PRODUCTION_ENABLED` = `true` |
-| Cloudflare Worker `tzdm-p-mult`, custom domain | `tzdm-p-mult.zudolab.dev`, added by hand after the first deployment creates the Worker |
+| Cloudflare Worker `tzdm-p-mult`, custom domain | `tzdm-p-mult.zudolab.dev`, attached by hand |
 
-The first run fails at the public site check until the domain is attached; run the workflow again afterwards. `bash verification/smoke.sh` compares the live site with a build of the same commit. To stop publishing, set the variable to `false`, then restore an earlier version in the Worker's deployments.
+First published on 2026-12-23 from `aff0f48` ([run](https://github.com/Takazudo/tzdm-p-mult/actions/runs/51212408970)). `bash verification/smoke.sh` compares the live site with a build of the same commit. To stop publishing, set the variable to `false`, then restore an earlier version in the Worker's deployments.
