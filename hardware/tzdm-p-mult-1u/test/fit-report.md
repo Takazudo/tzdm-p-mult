@@ -14,9 +14,9 @@ Board 24.80 x 21.60 x 1.6. Panel 25.00 x 39.65. Depth behind the panel 12.5 nomi
 | Check | Nominal | Worst | Limit on worst |
 | --- | --- | --- | --- |
 | Panel is 25.00 x 39.65 | 0.000 | 0.000 | 0.00 |
-| Screw slots 5.7 x 3.2, top right and bottom left, 3.505 from the side and 3.0 from the edge | 0.000 | 0.000 | -0.01 |
-| Panel material beside a screw slot, at its round end | 0.655 | 0.505 | 0.50 |
-| Slot beyond an M3 screw of a threaded strip (holes 2.42 + 5.08 n from the left side) | 0.105 | 0.105 | 0.00 |
+| Screw slots 5.2 x 3.2, top right and bottom left, 3.505 from the side and 3.0 from the edge | 0.000 | 0.000 | -0.01 |
+| Panel material beside a screw slot, at its round end | 0.905 | 0.755 | 0.50 |
+| Play of an M3 screw in both slots on a threaded strip, holes every 5.08. Below 0 the screw must be thinner than 3.0; sliding nuts have no such limit | -0.065 | -0.065 | -0.10 |
 | Panel bore to jack axis offset, limit 0.05 | 0.000 | 0.000 | -0.05 |
 | Radial play of the thread in its bore | 0.300 | 0.175 | 0.00 |
 | Jack body to jack body | 1.000 | 0.700 | 0.00 |
@@ -34,10 +34,10 @@ Board 24.80 x 21.60 x 1.6. Panel 25.00 x 39.65. Depth behind the panel 12.5 nomi
 | Jack body to rail lip, jacks pushed fully up or down | 0.700 | 0.025 | 0.00 |
 | Nut to nut (dia 8 trial) | 2.000 | 1.800 | 0.50 |
 | Plug to plug (dia 8 trial) | 2.000 | 1.400 | 0.00 |
-| Screw head (dia 5.5 trial) to plug (dia 8) | 6.446 | 5.846 | 0.00 |
+| Screw head (dia 5.5 trial) to plug (dia 8) | 6.250 | 5.650 | 0.00 |
 | Plug (dia 8) inside the panel side edge | 2.400 | 1.700 | 0.00 |
 | Plug to plug (dia 10), reported only | 0.000 | -0.600 | none |
-| Screw head to plug (dia 10), reported only | 5.446 | 4.846 | none |
+| Screw head to plug (dia 10), reported only | 5.250 | 4.650 | none |
 | Thread left in front of the trial nut, 2.0 mm aluminium panel | 1.400 | 1.050 | 0.50 |
 | Nut starts past the unthreaded collar, 2.0 mm aluminium panel | 1.300 | 1.050 | 0.00 |
 | Terminal length past the board rear | 1.900 | 1.590 | 0.50 |

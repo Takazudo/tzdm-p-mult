@@ -13,8 +13,8 @@ HP = 5.08
 PANEL_W = 25.00           # 5HP. Project choice: Doepfer's width table has no 5HP row (4HP 20.00, 6HP 30.00)
 # M3 slots, long side across the panel: https://tzdm.zudolab.dev/docs/architecture/panels/
 # Top right and bottom left; logo and name use the other two corners.
-FIX_L, FIX_D = 5.7, 3.2
-FIX = ((PANEL_W - 3.505, 3.0), (3.505, PANEL_H - 3.0))
+FIX_L, FIX_D, FIX_X = 5.2, 3.2, 3.505
+FIX = ((PANEL_W - FIX_X, 3.0), (FIX_X, PANEL_H - 3.0))
 
 BOARD_W, BOARD_H = 24.80, 21.60
 BOARD_X = (PANEL_W - BOARD_W) / 2
