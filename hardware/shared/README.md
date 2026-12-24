@@ -8,7 +8,7 @@
 | `gen/verify.py` | ERC and netlist rules for both variants (`--mutate` proves that faults are rejected) |
 | `gen/board_tools.py` | Board building: jacks, tracks, ground pour, silk, panel holes, stable save, DRC |
 | `panel/` | Panel generator, an unchanged copy from [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/panels). `python3 hardware/shared/panel/sync.py --check` compares it. Change it in central, not here |
-| `gen/exports.py` | Review Gerbers, BOM, assembly drawing, layer SVG, render |
+| `gen/exports.py` | Review Gerbers, BOM, placement file, assembly drawing, layer SVG, render |
 | `gen/model_geometry.py` | Jack shapes from the manufacturer drawing, clearance helpers, assembly GLB, CAD receipt |
 | `test/test_tools.py` | End-to-end trial of the tools on throwaway boards; also the shortest usage example |
 
