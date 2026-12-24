@@ -8,6 +8,17 @@ sidebar_position: 5
 
 Both boards, panels, 3D models, parts lists and checks are in the repository. The [build epic](https://github.com/Takazudo/tzdm-p-mult/issues/1) has the record.
 
+## The 1U board is the first order
+
+The owner chose the 1U multiple as the first tzdm board to order, on 24 December 2026. Nothing is ordered yet.
+
+1. Measure the terminals of a few jacks: at most 1.04 mm (S), 1.24 mm (TN) and 1.25 mm (T) across the diagonal.
+2. Pre-order the jacks at JLCPCB, C53058333. They must be in its store before the board can be ordered with them.
+3. Order the board with **black solder mask**, white print, 1.6 mm, with all four jacks soldered.
+4. Order the panel.
+
+[`order/make.py`](https://github.com/Takazudo/tzdm-central/tree/main/order) in tzdm-central writes all files. [Where to buy jacks, nuts and washers](https://tzdm.zudolab.dev/docs/project/hand-parts/).
+
 ## Holds before any prototype order
 
 The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) are combined on the tzdm hub, because one measurement often settles several modules.
@@ -18,5 +29,5 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 | 3U: only 0.035 mm is left after tolerances between a sleeve pad and the next jack body | Measure real jack bodies, then fit one board |
 | Jack nut, washer, plug and screw head sizes have no source; the checks use trial values | Measure the supplied hardware |
 | Rotations in the placement files are KiCad's | Compare with the assembly house's preview |
-| WQP518MA has no adopted order code | Choose a supplier and an exact orderable string |
+| WQP518MA has no adopted order code | Pre-order C53058333 at JLCPCB, and see that it is accepted |
 | Panel: 0.90 mm of metal beside the screw slots, print and tolerances are not confirmed | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
