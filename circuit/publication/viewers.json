@@ -5,21 +5,21 @@
   "variants": [
     {
       "id": "tzdm-p-mult-1u",
-      "sha256": "f4b2dfcd9a66cc0eca4880039325a357541e29c9322872238bf505fa9e2854ba",
-      "bytes": 440964,
+      "sha256": "a17fd45c81ef5f4c61815d62f2be01fd2bbdd2562885a2411f148b0a8493ebde",
+      "bytes": 441012,
       "sources": {
         "hardware/tzdm-p-mult-1u/cad/tzdm-p-mult-1u.kicad_pcb": "88a3795991473a96eb9c59293845066be887244dd3259b5f54b4a3894cd907a6",
-        "hardware/tzdm-p-mult-1u/cad/tzdm-p-mult-1u-panel.kicad_pcb": "cabb66235f9e5d0cfcd3da5834bf4748d60e8ffc16f21411136d792f0f8c9188",
+        "hardware/tzdm-p-mult-1u/cad/tzdm-p-mult-1u-panel.kicad_pcb": "d52d8b44795b46546fa81f7244771d2b48d335867a53f652149fbd4386ee0d69",
         "hardware/shared/gen/model_geometry.py": "5b6efe735930140d3af61ea15e453bbdeae1feaeb3306f21547035feab40116d"
       }
     },
     {
       "id": "tzdm-p-mult-3u",
-      "sha256": "701a31ab26f944957c92f76763bd2d73280c0d9b7527fcf36294d34d716720a5",
-      "bytes": 780280,
+      "sha256": "c6ccb57a965622e60419901884239a06d7cee0492d5685a691b9d70bb3949861",
+      "bytes": 780664,
       "sources": {
         "hardware/tzdm-p-mult-3u/cad/tzdm-p-mult-3u.kicad_pcb": "821605bb2e35cb72ae8fa0a835dd3466a047f3254d59102e98cb78e0a188d6ff",
-        "hardware/tzdm-p-mult-3u/cad/tzdm-p-mult-3u-panel.kicad_pcb": "e4f471848cf2441f4e75154c8cb474c957410525e1d0c4abb10fe8713298e7a7",
+        "hardware/tzdm-p-mult-3u/cad/tzdm-p-mult-3u-panel.kicad_pcb": "aa53e2587a942c809ce0b117483707ff3535fdd92bfc36c21aa4a028ea6a2506",
         "hardware/shared/gen/model_geometry.py": "5b6efe735930140d3af61ea15e453bbdeae1feaeb3306f21547035feab40116d"
       }
     }

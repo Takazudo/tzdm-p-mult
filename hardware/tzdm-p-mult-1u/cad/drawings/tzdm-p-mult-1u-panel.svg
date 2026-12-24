@@ -2,11 +2,11 @@
 <style>text{font:1.7px sans-serif;fill:#111}.mid{text-anchor:middle}.end{text-anchor:end}rect,circle,path{fill:none;stroke:#111;stroke-width:.15}.dim{stroke:#777;stroke-width:.08}</style>
 <rect width="100%" height="100%" style="fill:#fff;stroke:none"/>
 <rect x="24" y="10" width="25" height="39.65"/>
-<rect x="42.645" y="11.4" width="5.7" height="3.2" rx="1.6"/>
+<rect x="42.895" y="11.4" width="5.2" height="3.2" rx="1.6"/>
 <path d="M44.495 13h2M45.495 12v2"/>
 <path class="dim" d="M45.495 13H52"/>
 <text x="52.5" y="13.6" class="">X 21.50  Y 3.000</text>
-<rect x="24.655" y="45.05" width="5.7" height="3.2" rx="1.6"/>
+<rect x="24.905" y="45.05" width="5.2" height="3.2" rx="1.6"/>
 <path d="M26.505 46.65h2M27.505 45.65v2"/>
 <path class="dim" d="M27.505 46.65H21"/>
 <text x="20.5" y="47.25" class="end">X 3.50  Y 36.650</text>
@@ -32,6 +32,6 @@
 <text x="52.5" y="36.475" class="">X 18.60  Y 25.875</text>
 <text x="2" y="54.65">tzdm-p-mult-1u panel, front view, mm from the top-left corner</text>
 <text x="2" y="57.25">Outline 25.00 x 39.65</text>
-<text x="2" y="59.85">Jack bores 4 x dia 6.6, 2 slots 5.7 x 3.2</text>
+<text x="2" y="59.85">Jack bores 4 x dia 6.6, 2 slots 5.2 x 3.2</text>
 <text x="2" y="62.45">Review drawing. Physical hold: not for ordering.</text>
 </svg>
