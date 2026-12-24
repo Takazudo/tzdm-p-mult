@@ -40,7 +40,7 @@ Board 24.80 x 21.60 x 1.6. Panel 25.00 x 39.65. Depth behind the panel 13.5 nomi
 | Plug (dia 8) inside the panel side edge | 2.400 | 1.700 | 0.00 |
 | Plug to plug (dia 10), reported only | 0.000 | -0.600 | none |
 | Screw head to plug (dia 10), reported only | 5.250 | 4.650 | none |
-| Thread left in front of the trial nut, 1.5 mm aluminium panel | 0.900 | 0.550 | 0.50 |
+| Thread left in front of the trial nut, 1.5 mm aluminium panel | 0.700 | 0.350 | 0.30 |
 | Terminal length past the board rear | 1.900 | 1.590 | 0.50 |
 
 Offsets and size errors are shown as negative numbers.

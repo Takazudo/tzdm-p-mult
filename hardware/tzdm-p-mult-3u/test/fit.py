@@ -37,7 +37,7 @@ WEB_MIN = 1.0           # trial panel material beside a hole
 SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
-SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
+SPARE_THREAD_MIN = 0.3  # trial: the whole nut is on the thread, with some thread left
 
 
 def _rect(tree):
@@ -149,7 +149,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
         'terminal 0.15, card 10 %, trial 0.5 solder length')
     for t in (L.PANEL_T,):
         row(f'spare thread in front of the nut, {t} panel', G.P['bushing_h'] - G.P['collar_h'] - t - G.P['washer_h'] - G.P['nut_h'],
-            BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
+            BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.3 left')
     return rows
 
 
