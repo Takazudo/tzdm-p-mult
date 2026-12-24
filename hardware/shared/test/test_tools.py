@@ -72,6 +72,8 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     assert {f'{r}~body~front~derived' for r in placed} <= nodes, 'a jack is missing from the model'
     assert X.gerbers(pcb, out / 'gerber')
     X.bom(pcb, out / 'bom.csv')
+    X.placement(pcb, out / 'placement.csv')
+    X.check_placement(pcb, out / 'bom.csv', out / 'placement.csv')
     X.assembly_drawing(pcb, out / 'assembly.svg', variant)
     X.layer_svg(pcb, out / 'rear.svg', 'B.Cu,B.Silkscreen,Edge.Cuts', mirror=True)
     X.render(pcb, out / 'front.png', 'top', 600, 900)

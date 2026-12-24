@@ -96,6 +96,8 @@ def main() -> None:
     X.gerbers(BOARD, fab / 'gerber')
     X.gerbers(PANEL, fab / 'panel-gerber')
     X.bom(BOARD, fab / f'{L.VARIANT}-bom.csv')
+    X.placement(BOARD, fab / f'{L.VARIANT}-placement.csv')
+    X.check_placement(BOARD, fab / f'{L.VARIANT}-bom.csv', fab / f'{L.VARIANT}-placement.csv')
     placed = {r: (j['x'], j['y'], j['rot']) for r, j in X.jacks(BOARD).items()}
     G.write_glb(BOARD, A.meshes(FACE, L.BOARD_T + G.FRONT_Z), CAD / f'assembly/{L.VARIANT}-assembly.glb', placed, L.BOARD_T, L.PANEL_T,
                 nuts=A.nut_colours(FACE))

@@ -102,6 +102,8 @@ def export() -> None:
     X.gerbers(PCB, fab / 'gerber')
     X.gerbers(PANEL, fab / 'panel-gerber')
     X.bom(PCB, fab / f'{L.VARIANT}-bom.csv')
+    X.placement(PCB, fab / f'{L.VARIANT}-placement.csv')
+    X.check_placement(PCB, fab / f'{L.VARIANT}-bom.csv', fab / f'{L.VARIANT}-placement.csv')
     assembly = drawings / f'{L.VARIANT}-assembly.svg'
     X.assembly_drawing(PCB, assembly, L.VARIANT)
     mark_groups(assembly)
