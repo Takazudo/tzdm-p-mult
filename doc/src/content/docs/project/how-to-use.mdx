@@ -13,16 +13,12 @@ All four jacks of a group are the same point. Plug the source into any one of th
 - **Use slim plugs.** The checks assume 8 mm plug barrels. On the 1U, plugs wider than about 9.4 mm may not fit one above the other.
 - Gates, triggers, clocks, audio and modulation are fine.
 
-## Assemble by hand, with the panel fitted before soldering
+## JLCPCB assembles the board, the panel comes last
 
-This order follows from the design. Nobody has built a board yet, and the [holds](/docs/project/next-actions/#holds-before-any-prototype-order) come first.
+Nobody has built a board yet, and the [holds](/docs/project/next-actions/#holds-before-any-prototype-order) come first.
 
-1. Put every jack into the board from the front. Do not solder.
-2. Lower the panel over all jack threads and fit the washers and nuts finger tight. Centre the jacks in the panel holes: the holes leave about 0.3 mm of play, and an off-centre board can touch a rail or stick out past the panel.
-3. Check that every jack sits flat on the board, that the panel is parallel to it, and that the board does not show beside the panel.
-4. Solder one terminal of each jack from the rear, and check the alignment again.
-5. Solder the remaining terminals from the rear with little solder. Some signal pads are only about 0.3 mm from a ground pad, and a solder bridge there shorts the whole group.
-6. Tighten the nuts.
-7. With a multimeter, check that the four tips of a group are connected, that no tip is connected to a sleeve, and on the 3U that group A is not connected to group B.
-
-Soldering the jacks before the panel is fitted can leave them out of line with the panel holes.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
+1. Look along the board: every front part must lie flat on it. Correct one that does not.
+2. With a multimeter, check that the four tips of a group are connected, that no tip is connected to a sleeve, and on the 3U that group A is not connected to group B.
+3. Put the panel over the threads. It lies on the steps of the jacks, 10.0 mm in front of the board. Centre the jacks in their holes, put the [washers](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) on, and tighten the jack nuts.
+4. The holes are 1 mm wider than the threads: pushed fully to one side, a jack body or the board can touch a rail lip. Check that the board does not show beside the panel.

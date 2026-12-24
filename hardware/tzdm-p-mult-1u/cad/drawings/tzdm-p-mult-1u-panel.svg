@@ -10,28 +10,28 @@
 <path d="M26.505 46.65h2M27.505 45.65v2"/>
 <path class="dim" d="M27.505 46.65H21"/>
 <text x="20.5" y="47.25" class="end">X 3.50  Y 36.650</text>
-<rect x="27.1" y="20.475" width="6.6" height="6.6" rx="3.3"/>
+<rect x="26.9" y="20.275" width="7" height="7" rx="3.5"/>
 <path d="M29.4 23.775h2M30.4 22.775v2"/>
 <text x="30.4" y="22.475" class="mid">J1</text>
 <path class="dim" d="M30.4 23.775H21"/>
 <text x="20.5" y="24.375" class="end">X 6.40  Y 13.775</text>
-<rect x="39.3" y="22.575" width="6.6" height="6.6" rx="3.3"/>
+<rect x="39.1" y="22.375" width="7" height="7" rx="3.5"/>
 <path d="M41.6 25.875h2M42.6 24.875v2"/>
 <text x="42.6" y="24.575" class="mid">J2</text>
 <path class="dim" d="M42.6 25.875H52"/>
 <text x="52.5" y="26.475" class="">X 18.60  Y 15.875</text>
-<rect x="27.1" y="30.475" width="6.6" height="6.6" rx="3.3"/>
+<rect x="26.9" y="30.275" width="7" height="7" rx="3.5"/>
 <path d="M29.4 33.775h2M30.4 32.775v2"/>
 <text x="30.4" y="32.475" class="mid">J3</text>
 <path class="dim" d="M30.4 33.775H21"/>
 <text x="20.5" y="34.375" class="end">X 6.40  Y 23.775</text>
-<rect x="39.3" y="32.575" width="6.6" height="6.6" rx="3.3"/>
+<rect x="39.1" y="32.375" width="7" height="7" rx="3.5"/>
 <path d="M41.6 35.875h2M42.6 34.875v2"/>
 <text x="42.6" y="34.575" class="mid">J4</text>
 <path class="dim" d="M42.6 35.875H52"/>
 <text x="52.5" y="36.475" class="">X 18.60  Y 25.875</text>
 <text x="2" y="54.65">tzdm-p-mult-1u panel, front view, mm from the top-left corner</text>
 <text x="2" y="57.25">Outline 25.00 x 39.65</text>
-<text x="2" y="59.85">Jack bores 4 x dia 6.6, 2 slots 5.2 x 3.2</text>
+<text x="2" y="59.85">Jack bores 4 x dia 7.0, 2 slots 5.2 x 3.2</text>
 <text x="2" y="62.45">Review drawing. Physical hold: not for ordering.</text>
 </svg>
