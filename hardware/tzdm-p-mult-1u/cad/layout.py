@@ -33,10 +33,10 @@ JACKS = {
     'J3': (_X[0], _Y + PITCH, 270.0),
     'J4': (_X[1], _Y + PITCH + STAGGER, 90.0),
 }
-JACK_BORE_D = 6.6         # thread dia 6 +/-0.15, as on tzdm-ao
+JACK_BORE_D = 7.0         # thread 6.0; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
 
 BOARD_T = 1.6
-PANEL_T = 2.0             # black anodised aluminium
+PANEL_T = 1.5             # black anodised aluminium
 
 # Rear copper: both tip pads of a column are joined along the board edge, and the columns through the free centre lane.
 _TIP = 4.92
