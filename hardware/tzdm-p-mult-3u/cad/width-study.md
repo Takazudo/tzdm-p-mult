@@ -8,9 +8,9 @@ The sleeve pad must stay 0.25 from the next body: 0.15 body tolerance and 0.10 p
 
 | Option at 2HP | Card height | Sleeve pad height | Largest pitch | Sleeve pad to next body | Left | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| Planned card, library pad | 108.0 | 1.83 | 13.431 | 0.036 | -0.214 | fail |
-| Sleeve pad trimmed to a 0.20 ring | 108.0 | 1.62 | 13.446 | 0.156 | -0.094 | fail |
-| Taller card, library pad (chosen) | 109.8 | 1.83 | 13.689 | 0.294 | +0.044 | pass |
-| Both | 109.8 | 1.62 | 13.704 | 0.414 | +0.164 | pass |
+| Planned card, library pad | 108.0 | 1.70 | 13.543 | 0.743 | +0.493 | pass |
+| Sleeve pad trimmed to a 0.20 ring | 108.0 | 1.60 | 13.550 | 0.800 | +0.550 | pass |
+| Taller card, library pad (chosen) | 109.8 | 1.70 | 13.800 | 1.000 | +0.750 | pass |
+| Both | 109.8 | 1.60 | 13.807 | 1.057 | +0.807 | pass |
 
-The layout uses pitch 13.68, which gives a gap of 0.285 (+0.035 left). The shared footprint stays unchanged, and 3HP is not needed.
+The layout uses pitch 13.68, which gives a gap of 0.880 (+0.630 left). The shared footprint stays unchanged, and 3HP is not needed.

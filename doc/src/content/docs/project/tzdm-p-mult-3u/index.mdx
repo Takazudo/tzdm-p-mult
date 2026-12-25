@@ -12,8 +12,8 @@ Eurorack 3U passive multiple with two separate groups of four connected jacks. P
 | --- | --- |
 | Panel | 9.80 × 128.50 mm (2HP), 1.5 mm black anodised aluminium, white print |
 | Board | 9.0 × 109.8 mm, 2 layers, 1.6 mm |
-| Jacks | 8 × Qingpu WQP518MA, 13.68 mm apart |
-| Depth behind the panel | 13.5 mm nominal |
+| Jacks | 8 × HOAUC HYCW-PJ301CM-146B, soldered by JLCPCB, 13.68 mm apart |
+| Depth behind the panel | 13.3 mm nominal |
 | Fixing | Two slots for M3, 5.2 × 3.2 mm: top right and bottom left, by the [rule for all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/#screw-holes) |
 
 ![Front and rear view of the board with group A on the upper four jacks and group B on the lower four](/img/tzdm-p-mult-3u/layout.svg)
@@ -43,17 +43,16 @@ The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/a
 
 The model shows the drawn board, panel and jacks. It is not proof that they fit. [Parts list](/docs/project/tzdm-p-mult-3u/bom/)
 
-## A taller board made room, so the jack footprint stays unchanged
+## The jacks have 0.63 mm to spare in the column
 
 The sleeve pad of each jack sits just below the body of the jack above. It needs 0.25 mm: 0.15 mm for the body tolerance and 0.10 mm for position error.
 
 | Option at 2HP | Board height | Sleeve pad to next body | Result |
 | --- | --- | --- | --- |
-| Planned board | 108.0 mm | 0.036 mm | Fails |
-| Sleeve pad trimmed to a 0.20 mm ring | 108.0 mm | 0.156 mm | Fails |
-| Taller board, chosen | 109.8 mm | 0.285 mm as drawn | Passes with 0.035 mm left |
+| Planned board | 108.0 mm | 0.743 mm | Passes |
+| Taller board, chosen | 109.8 mm | 0.88 mm as drawn | Passes with 0.63 mm left |
 
-3HP is not needed. The board stays below the project limit of 110 mm, including 0.2 mm for the routed edge.
+The taller board was chosen for the first jack, WQP518MA, which had only 0.035 mm to spare. It stays, because the panel holes stay where they are. 3HP is not needed. The board stays below the project limit of 110 mm, including 0.2 mm for the routed edge.
 
 ## Digital checks pass
 
@@ -68,7 +67,7 @@ The sleeve pad of each jack sits just below the body of the jack above. It needs
 | Ø8 mm plugs | 5.68 mm apart in the column, 2.16 mm to the same module next door |
 | Ø10 mm plugs, reported only | 3.68 mm apart in the column, 0.16 mm to the same module next door |
 
-The checks also reject 19 deliberate faults, such as a bridge between the groups or two jacks 0.1 mm closer. Nut, washer, screw head and plug sizes are trial values without a source.
+The checks also reject 19 deliberate faults, such as a bridge between the groups or two jacks 0.7 mm closer. Nut, washer, screw head and plug sizes are trial values without a source.
 
 The 9.80 mm width comes from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
 
@@ -76,7 +75,7 @@ The 9.80 mm width comes from [Doepfer's construction details](https://doepfer.de
 
 | Hold | Settled by |
 | --- | --- |
-| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| 0.035 mm left between a sleeve pad and the next body | Measure real jack bodies, then fit one board |
+| Jack holes | Try one real jack in the holes |
+| Eight jacks in one column | Fit one board |
 | Nut, washer, screw head and plug sizes | Measure the real parts |
 | Metal beside the screw slots (0.90 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |

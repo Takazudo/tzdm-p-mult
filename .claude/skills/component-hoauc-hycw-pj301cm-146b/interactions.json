@@ -2,13 +2,13 @@
   "schema_version": 1,
   "interactions": [
     {
-      "interaction_id": "int-wqp518ma-passive-bus",
+      "interaction_id": "int-hycw-pj301cm-146b-passive-bus",
       "record_ids": [
-        "rec-wqp518ma"
+        "rec-hycw-pj301cm-146b"
       ],
       "fact_ids": [
-        "fact-wqp518ma-pinout",
-        "fact-wqp518ma-rating"
+        "fact-hycw-pj301cm-146b-pinout",
+        "fact-hycw-pj301cm-146b-rating"
       ],
       "conditions": "Four tips share one passive net and every sleeve is GND; TN is unconnected (no normalling). Nothing limits current when two outputs are joined, so the jack rating (30 V DC, 0.5 A) is the only stated limit.",
       "verdict": "NEEDS BENCH"

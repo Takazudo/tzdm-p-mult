@@ -8,7 +8,7 @@ from core import Instance, Part
 
 LIB = 'tzdm-p-mult'
 SHEET = 'mult4'
-FOOTPRINT = 'Jack_3.5mm_QingPu_WQP518MA'
+FOOTPRINT = 'Jack_3.5mm_HOAUC_PJ301CM'
 JACKS = 4
 GND = 'GND'
 TIP = 'TIP'  # local to each sheet instance: /A/TIP and /B/TIP are separate nets
@@ -20,8 +20,8 @@ VARIANTS = {
 
 
 def parts() -> list[Part]:
-    return [Part('J', n, 60.96 + 45.72 * (n - 1), 60.96, {'T': TIP, 'S': GND, 'TN': None}, 'WQP518MA', f'{LIB}:{FOOTPRINT}',
-                 {'MPN': 'WQP518MA', 'Manufacturer': 'Qingpu', 'LCSC': ''}) for n in range(1, JACKS + 1)]
+    return [Part('J', n, 60.96 + 45.72 * (n - 1), 60.96, {'T': TIP, 'S': GND, 'TN': None}, 'PJ301CM', f'{LIB}:{FOOTPRINT}',
+                 {'MPN': 'HYCW-PJ301CM-146B', 'Manufacturer': 'HOAUC', 'LCSC': 'C56407603'}) for n in range(1, JACKS + 1)]
 
 
 def groups(variant: str) -> dict[str, list[str]]:

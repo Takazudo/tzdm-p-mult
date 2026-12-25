@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Can four WQP518MA jacks fit a 1U face of a given width? (standard library only)
+"""Can four HYCW-PJ301CM-146B jacks fit a 1U face of a given width? (standard library only)
 
     python3 hardware/tzdm-p-mult-1u/cad/width_study.py
 
