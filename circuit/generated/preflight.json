@@ -639,7 +639,7 @@
     },
     {
       "sourceId": "src-hycw-pj301cm-146b-project",
-      "url": "https://github.com/Takazudo/tzdm-p-mult/blob/06fc6a9881f6eb1ebcddb60129de74eca7c2e141/hardware/shared/gen/spec.py",
+      "url": "https://github.com/Takazudo/tzdm-p-mult/blob/678feafa70b9a00b00c083dc0fac7a2155ca0abd/hardware/shared/gen/spec.py",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
     }
