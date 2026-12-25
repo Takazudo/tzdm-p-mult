@@ -4,7 +4,7 @@
 | --- | --- |
 | `gen/spec.py` | Parts, groups and nets: the only circuit source |
 | `gen/generate.py` | Writes `mult4.kicad_sch` and both variant schematics (`--check` compares) |
-| `gen/library.py` | Jack symbol, footprint and WRL (`--check` compares with the receipt; `--ao PATH` rebuilds from a tzdm-ao checkout) |
+| `gen/library.py` | Jack symbol, footprint and WRL (`--check` compares with the receipt; `--central PATH` rebuilds from a tzdm-central checkout) |
 | `gen/verify.py` | ERC and netlist rules for both variants (`--mutate` proves that faults are rejected) |
 | `gen/board_tools.py` | Board building: jacks, tracks, ground pour, silk, panel holes, stable save, DRC |
 | `panel/` | Panel generator, an unchanged copy from [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/panels). `python3 hardware/shared/panel/sync.py --check` compares it. Change it in central, not here |
@@ -19,6 +19,5 @@ A jack at rotation 0 has its origin on the barrel axis, the sleeve pad above it 
 
 ## Holds
 
-The jack pad drills are held until jacks are measured on the
-[tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
-Do not change them here. Nut, washer and terminal sections are trial values.
+The jack holes come from the maker's drawing; no real jack has been tried in them. The footprint is a copy of the
+central one: change it in [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/catalog), not here.

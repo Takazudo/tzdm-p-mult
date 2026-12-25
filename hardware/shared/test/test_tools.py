@@ -31,7 +31,7 @@ def build(T, cad: Path, variant: str, fault: str = ''):
     T.place_jacks(board, variant, positions)
     T.outline(board, 0, 0, 16, height)
     for group, members in groups.items():
-        ys = [positions[r][1] + 4.92 for r in members]
+        ys = [positions[r][1] + 4.5 for r in members]
         T.track(board, f'/{group}/TIP', [(8.0, ys[0]), (2.0, ys[0]), (2.0, ys[-1]), (8.0, ys[-1])])
         for y in ys[1:-1] if fault != 'open' else []:
             T.track(board, f'/{group}/TIP', [(2.0, y), (8.0, y)])

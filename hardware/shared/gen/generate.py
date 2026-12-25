@@ -30,7 +30,7 @@ def project_files(variant: str) -> dict[str, str]:
 
 
 def files() -> dict[str, str]:
-    symbol = Symbol.load((HERE.parent / 'lib' / f'{spec.LIB}.kicad_sym').read_text(), spec.LIB, 'WQP518MA')
+    symbol = Symbol.load((HERE.parent / 'lib' / f'{spec.LIB}.kicad_sym').read_text(), spec.LIB, 'PJ301CM')
     projects = {v: (title, f'../../shared/{spec.SHEET}.kicad_sch', instances) for v, (title, instances) in spec.VARIANTS.items()}
     rendered = render(spec.SHEET, 'Four connected jacks', 'Draft for review. Physical hold, see the verification page.',
                       spec.parts(), symbol, {spec.GND}, projects)

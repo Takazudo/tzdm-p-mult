@@ -39,7 +39,7 @@ BOARD_T = 1.6
 PANEL_T = 1.5             # black anodised aluminium
 
 # Rear copper: both tip pads of a column are joined along the board edge, and the columns through the free centre lane.
-_TIP = 4.92
+_TIP = 4.5
 TIP_X = (_X[0] - _TIP, _X[1] + _TIP)
 LANE_Y = PANEL_H / 2
 TIP_TRACKS = [

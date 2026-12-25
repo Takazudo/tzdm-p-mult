@@ -3,119 +3,119 @@
 <rect width="100%" height="100%" style="fill:#fff;stroke:none"/>
 <text x="6" y="10">Front (jack side)</text>
 <rect x="6" y="12" width="9" height="109.8" class="edge"/>
-<rect x="6" y="15.22" width="9" height="10.5" class="body"/>
+<rect x="6" y="14.92" width="9" height="10.5" class="body"/>
 <circle cx="10.5" cy="19.72" r="3"/>
-<rect x="9.535" y="12.325" width="1.93" height="1.83" class="pad S"/>
-<circle cx="10.5" cy="16.34" r="1.065" class="pad TN"/>
-<circle cx="10.5" cy="24.64" r="1.065" class="pad T"/>
+<rect x="9.55" y="12.62" width="1.9" height="1.7" class="pad S"/>
+<circle cx="10.5" cy="16.22" r="1" class="pad TN"/>
+<circle cx="10.5" cy="24.22" r="1" class="pad T"/>
 <text x="10.5" y="20.32" class="ref">J1</text>
-<rect x="6" y="28.9" width="9" height="10.5" class="body"/>
+<rect x="6" y="28.6" width="9" height="10.5" class="body"/>
 <circle cx="10.5" cy="33.4" r="3"/>
-<rect x="9.535" y="26.005" width="1.93" height="1.83" class="pad S"/>
-<circle cx="10.5" cy="30.02" r="1.065" class="pad TN"/>
-<circle cx="10.5" cy="38.32" r="1.065" class="pad T"/>
+<rect x="9.55" y="26.3" width="1.9" height="1.7" class="pad S"/>
+<circle cx="10.5" cy="29.9" r="1" class="pad TN"/>
+<circle cx="10.5" cy="37.9" r="1" class="pad T"/>
 <text x="10.5" y="34" class="ref">J2</text>
-<rect x="6" y="42.58" width="9" height="10.5" class="body"/>
+<rect x="6" y="42.28" width="9" height="10.5" class="body"/>
 <circle cx="10.5" cy="47.08" r="3"/>
-<rect x="9.535" y="39.685" width="1.93" height="1.83" class="pad S"/>
-<circle cx="10.5" cy="43.7" r="1.065" class="pad TN"/>
-<circle cx="10.5" cy="52" r="1.065" class="pad T"/>
+<rect x="9.55" y="39.98" width="1.9" height="1.7" class="pad S"/>
+<circle cx="10.5" cy="43.58" r="1" class="pad TN"/>
+<circle cx="10.5" cy="51.58" r="1" class="pad T"/>
 <text x="10.5" y="47.68" class="ref">J3</text>
-<rect x="6" y="56.26" width="9" height="10.5" class="body"/>
+<rect x="6" y="55.96" width="9" height="10.5" class="body"/>
 <circle cx="10.5" cy="60.76" r="3"/>
-<rect x="9.535" y="53.365" width="1.93" height="1.83" class="pad S"/>
-<circle cx="10.5" cy="57.38" r="1.065" class="pad TN"/>
-<circle cx="10.5" cy="65.68" r="1.065" class="pad T"/>
+<rect x="9.55" y="53.66" width="1.9" height="1.7" class="pad S"/>
+<circle cx="10.5" cy="57.26" r="1" class="pad TN"/>
+<circle cx="10.5" cy="65.26" r="1" class="pad T"/>
 <text x="10.5" y="61.36" class="ref">J4</text>
-<rect x="6" y="69.94" width="9" height="10.5" class="body"/>
+<rect x="6" y="69.64" width="9" height="10.5" class="body"/>
 <circle cx="10.5" cy="74.44" r="3"/>
-<rect x="9.535" y="67.045" width="1.93" height="1.83" class="pad S"/>
-<circle cx="10.5" cy="71.06" r="1.065" class="pad TN"/>
-<circle cx="10.5" cy="79.36" r="1.065" class="pad T"/>
+<rect x="9.55" y="67.34" width="1.9" height="1.7" class="pad S"/>
+<circle cx="10.5" cy="70.94" r="1" class="pad TN"/>
+<circle cx="10.5" cy="78.94" r="1" class="pad T"/>
 <text x="10.5" y="75.04" class="ref">J5</text>
-<rect x="6" y="83.62" width="9" height="10.5" class="body"/>
+<rect x="6" y="83.32" width="9" height="10.5" class="body"/>
 <circle cx="10.5" cy="88.12" r="3"/>
-<rect x="9.535" y="80.725" width="1.93" height="1.83" class="pad S"/>
-<circle cx="10.5" cy="84.74" r="1.065" class="pad TN"/>
-<circle cx="10.5" cy="93.04" r="1.065" class="pad T"/>
+<rect x="9.55" y="81.02" width="1.9" height="1.7" class="pad S"/>
+<circle cx="10.5" cy="84.62" r="1" class="pad TN"/>
+<circle cx="10.5" cy="92.62" r="1" class="pad T"/>
 <text x="10.5" y="88.72" class="ref">J6</text>
-<rect x="6" y="97.3" width="9" height="10.5" class="body"/>
+<rect x="6" y="97" width="9" height="10.5" class="body"/>
 <circle cx="10.5" cy="101.8" r="3"/>
-<rect x="9.535" y="94.405" width="1.93" height="1.83" class="pad S"/>
-<circle cx="10.5" cy="98.42" r="1.065" class="pad TN"/>
-<circle cx="10.5" cy="106.72" r="1.065" class="pad T"/>
+<rect x="9.55" y="94.7" width="1.9" height="1.7" class="pad S"/>
+<circle cx="10.5" cy="98.3" r="1" class="pad TN"/>
+<circle cx="10.5" cy="106.3" r="1" class="pad T"/>
 <text x="10.5" y="102.4" class="ref">J7</text>
-<rect x="6" y="110.98" width="9" height="10.5" class="body"/>
+<rect x="6" y="110.68" width="9" height="10.5" class="body"/>
 <circle cx="10.5" cy="115.48" r="3"/>
-<rect x="9.535" y="108.085" width="1.93" height="1.83" class="pad S"/>
-<circle cx="10.5" cy="112.1" r="1.065" class="pad TN"/>
-<circle cx="10.5" cy="120.4" r="1.065" class="pad T"/>
+<rect x="9.55" y="108.38" width="1.9" height="1.7" class="pad S"/>
+<circle cx="10.5" cy="111.98" r="1" class="pad TN"/>
+<circle cx="10.5" cy="119.98" r="1" class="pad T"/>
 <text x="10.5" y="116.08" class="ref">J8</text>
 <text x="37" y="10">Rear (solder side)</text>
 <rect x="37" y="12" width="9" height="109.8" class="edge"/>
-<rect x="37" y="15.22" width="9" height="10.5" class="hidden"/>
-<rect x="40.535" y="12.325" width="1.93" height="1.83" class="pad S"/>
-<text x="41.5" y="13.64" class="pin S">S</text>
-<circle cx="41.5" cy="16.34" r="1.065" class="pad TN"/>
-<text x="41.5" y="16.74" class="pin TN">TN</text>
-<circle cx="41.5" cy="24.64" r="1.065" class="pad T"/>
-<text x="41.5" y="25.04" class="pin T">T</text>
+<rect x="37" y="14.92" width="9" height="10.5" class="hidden"/>
+<rect x="40.55" y="12.62" width="1.9" height="1.7" class="pad S"/>
+<text x="41.5" y="13.87" class="pin S">S</text>
+<circle cx="41.5" cy="16.22" r="1" class="pad TN"/>
+<text x="41.5" y="16.62" class="pin TN">TN</text>
+<circle cx="41.5" cy="24.22" r="1" class="pad T"/>
+<text x="41.5" y="24.62" class="pin T">T</text>
 <text x="41.5" y="20.32" class="ref">J1</text>
-<rect x="37" y="28.9" width="9" height="10.5" class="hidden"/>
-<rect x="40.535" y="26.005" width="1.93" height="1.83" class="pad S"/>
-<text x="41.5" y="27.32" class="pin S">S</text>
-<circle cx="41.5" cy="30.02" r="1.065" class="pad TN"/>
-<text x="41.5" y="30.42" class="pin TN">TN</text>
-<circle cx="41.5" cy="38.32" r="1.065" class="pad T"/>
-<text x="41.5" y="38.72" class="pin T">T</text>
+<rect x="37" y="28.6" width="9" height="10.5" class="hidden"/>
+<rect x="40.55" y="26.3" width="1.9" height="1.7" class="pad S"/>
+<text x="41.5" y="27.55" class="pin S">S</text>
+<circle cx="41.5" cy="29.9" r="1" class="pad TN"/>
+<text x="41.5" y="30.3" class="pin TN">TN</text>
+<circle cx="41.5" cy="37.9" r="1" class="pad T"/>
+<text x="41.5" y="38.3" class="pin T">T</text>
 <text x="41.5" y="34" class="ref">J2</text>
-<rect x="37" y="42.58" width="9" height="10.5" class="hidden"/>
-<rect x="40.535" y="39.685" width="1.93" height="1.83" class="pad S"/>
-<text x="41.5" y="41" class="pin S">S</text>
-<circle cx="41.5" cy="43.7" r="1.065" class="pad TN"/>
-<text x="41.5" y="44.1" class="pin TN">TN</text>
-<circle cx="41.5" cy="52" r="1.065" class="pad T"/>
-<text x="41.5" y="52.4" class="pin T">T</text>
+<rect x="37" y="42.28" width="9" height="10.5" class="hidden"/>
+<rect x="40.55" y="39.98" width="1.9" height="1.7" class="pad S"/>
+<text x="41.5" y="41.23" class="pin S">S</text>
+<circle cx="41.5" cy="43.58" r="1" class="pad TN"/>
+<text x="41.5" y="43.98" class="pin TN">TN</text>
+<circle cx="41.5" cy="51.58" r="1" class="pad T"/>
+<text x="41.5" y="51.98" class="pin T">T</text>
 <text x="41.5" y="47.68" class="ref">J3</text>
-<rect x="37" y="56.26" width="9" height="10.5" class="hidden"/>
-<rect x="40.535" y="53.365" width="1.93" height="1.83" class="pad S"/>
-<text x="41.5" y="54.68" class="pin S">S</text>
-<circle cx="41.5" cy="57.38" r="1.065" class="pad TN"/>
-<text x="41.5" y="57.78" class="pin TN">TN</text>
-<circle cx="41.5" cy="65.68" r="1.065" class="pad T"/>
-<text x="41.5" y="66.08" class="pin T">T</text>
+<rect x="37" y="55.96" width="9" height="10.5" class="hidden"/>
+<rect x="40.55" y="53.66" width="1.9" height="1.7" class="pad S"/>
+<text x="41.5" y="54.91" class="pin S">S</text>
+<circle cx="41.5" cy="57.26" r="1" class="pad TN"/>
+<text x="41.5" y="57.66" class="pin TN">TN</text>
+<circle cx="41.5" cy="65.26" r="1" class="pad T"/>
+<text x="41.5" y="65.66" class="pin T">T</text>
 <text x="41.5" y="61.36" class="ref">J4</text>
-<rect x="37" y="69.94" width="9" height="10.5" class="hidden"/>
-<rect x="40.535" y="67.045" width="1.93" height="1.83" class="pad S"/>
-<text x="41.5" y="68.36" class="pin S">S</text>
-<circle cx="41.5" cy="71.06" r="1.065" class="pad TN"/>
-<text x="41.5" y="71.46" class="pin TN">TN</text>
-<circle cx="41.5" cy="79.36" r="1.065" class="pad T"/>
-<text x="41.5" y="79.76" class="pin T">T</text>
+<rect x="37" y="69.64" width="9" height="10.5" class="hidden"/>
+<rect x="40.55" y="67.34" width="1.9" height="1.7" class="pad S"/>
+<text x="41.5" y="68.59" class="pin S">S</text>
+<circle cx="41.5" cy="70.94" r="1" class="pad TN"/>
+<text x="41.5" y="71.34" class="pin TN">TN</text>
+<circle cx="41.5" cy="78.94" r="1" class="pad T"/>
+<text x="41.5" y="79.34" class="pin T">T</text>
 <text x="41.5" y="75.04" class="ref">J5</text>
-<rect x="37" y="83.62" width="9" height="10.5" class="hidden"/>
-<rect x="40.535" y="80.725" width="1.93" height="1.83" class="pad S"/>
-<text x="41.5" y="82.04" class="pin S">S</text>
-<circle cx="41.5" cy="84.74" r="1.065" class="pad TN"/>
-<text x="41.5" y="85.14" class="pin TN">TN</text>
-<circle cx="41.5" cy="93.04" r="1.065" class="pad T"/>
-<text x="41.5" y="93.44" class="pin T">T</text>
+<rect x="37" y="83.32" width="9" height="10.5" class="hidden"/>
+<rect x="40.55" y="81.02" width="1.9" height="1.7" class="pad S"/>
+<text x="41.5" y="82.27" class="pin S">S</text>
+<circle cx="41.5" cy="84.62" r="1" class="pad TN"/>
+<text x="41.5" y="85.02" class="pin TN">TN</text>
+<circle cx="41.5" cy="92.62" r="1" class="pad T"/>
+<text x="41.5" y="93.02" class="pin T">T</text>
 <text x="41.5" y="88.72" class="ref">J6</text>
-<rect x="37" y="97.3" width="9" height="10.5" class="hidden"/>
-<rect x="40.535" y="94.405" width="1.93" height="1.83" class="pad S"/>
-<text x="41.5" y="95.72" class="pin S">S</text>
-<circle cx="41.5" cy="98.42" r="1.065" class="pad TN"/>
-<text x="41.5" y="98.82" class="pin TN">TN</text>
-<circle cx="41.5" cy="106.72" r="1.065" class="pad T"/>
-<text x="41.5" y="107.12" class="pin T">T</text>
+<rect x="37" y="97" width="9" height="10.5" class="hidden"/>
+<rect x="40.55" y="94.7" width="1.9" height="1.7" class="pad S"/>
+<text x="41.5" y="95.95" class="pin S">S</text>
+<circle cx="41.5" cy="98.3" r="1" class="pad TN"/>
+<text x="41.5" y="98.7" class="pin TN">TN</text>
+<circle cx="41.5" cy="106.3" r="1" class="pad T"/>
+<text x="41.5" y="106.7" class="pin T">T</text>
 <text x="41.5" y="102.4" class="ref">J7</text>
-<rect x="37" y="110.98" width="9" height="10.5" class="hidden"/>
-<rect x="40.535" y="108.085" width="1.93" height="1.83" class="pad S"/>
-<text x="41.5" y="109.4" class="pin S">S</text>
-<circle cx="41.5" cy="112.1" r="1.065" class="pad TN"/>
-<text x="41.5" y="112.5" class="pin TN">TN</text>
-<circle cx="41.5" cy="120.4" r="1.065" class="pad T"/>
-<text x="41.5" y="120.8" class="pin T">T</text>
+<rect x="37" y="110.68" width="9" height="10.5" class="hidden"/>
+<rect x="40.55" y="108.38" width="1.9" height="1.7" class="pad S"/>
+<text x="41.5" y="109.63" class="pin S">S</text>
+<circle cx="41.5" cy="111.98" r="1" class="pad TN"/>
+<text x="41.5" y="112.38" class="pin TN">TN</text>
+<circle cx="41.5" cy="119.98" r="1" class="pad T"/>
+<text x="41.5" y="120.38" class="pin T">T</text>
 <text x="41.5" y="116.08" class="ref">J8</text>
 <text x="6" y="126.8" class="note">tzdm-p-mult-3u</text>
 <text x="6" y="129.8" class="note">Pads: T tip (filled), S sleeve = GND, TN switch (not connected).</text>

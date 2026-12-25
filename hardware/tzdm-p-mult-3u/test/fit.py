@@ -184,11 +184,11 @@ def _slot(d, ref, dx=0.0, dy=0.0):
 
 
 MUTATIONS = {
-    'two jacks 0.1 closer': ('next jack pad copper', lambda d: _move(d, 'J2', dy=-0.1)),
+    'two jacks 0.7 closer': ('next jack pad copper', lambda d: _move(d, 'J2', dy=-0.7)),
     'overlapping jacks': ('next jack body', lambda d: _move(d, 'J2', dy=-3.0)),
     'a jack turned around': ('next jack terminal hole', lambda d: d['jacks'].update(J3=(*d['jacks']['J3'][:2], 180.0))),
     'a column moved sideways': ('jack body inside the panel sides', lambda d: [_move(d, r, dx=0.2) for r in d['jacks']]),
-    'a column moved up': ('pad copper to the card edge', lambda d: [_move(d, r, dy=-0.1) for r in d['jacks']]),
+    'a column moved up': ('pad copper to the card edge', lambda d: [_move(d, r, dy=-0.5) for r in d['jacks']]),
     'a card that is too tall': ('card height', lambda d: _set(d, 'card', y1=d['card'][4] + 0.2)),
     'a card that is too wide': ('card inside the panel sides', lambda d: _set(d, 'card', x1=d['card'][3] + 0.3)),
     'a panel wider than 2HP': ('panel width', lambda d: _set(d, 'face', x1=10.3)),

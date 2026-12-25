@@ -12,8 +12,8 @@ Both boards, panels, 3D models, parts lists and checks are in the repository. Th
 
 The owner chose the 1U multiple as the first tzdm board to order, on 24 December 2026. On 25 December 2026 the owner ordered two test panels, one with white silkscreen and one with laser marking. The board is not ordered: it waits for the jacks.
 
-1. Measure the terminals of a few jacks: at most 1.04 mm (S), 1.24 mm (TN) and 1.25 mm (T) across the diagonal.
-2. Choose the jack. JLCPCB cancelled the pre-order of C53058333 on 25 December 2026. [A jack like it is in stock](https://tzdm.zudolab.dev/docs/project/hand-parts/#these-parts-come-from-another-shop-a-jack-like-ours-is-in-stock-at-jlcpcb), but the holes in the board must move for it. The owner decides.
+1. Buy the jacks into the parts library of JLCPCB: HYCW-PJ301CM-146B, [C56407603](https://tzdm.zudolab.dev/docs/project/hand-parts/#these-parts-come-from-another-shop-the-jack-is-a-stock-part-of-jlcpcb). The boards were drawn again for this jack on 25 December 2026, because JLCPCB cancelled the pre-order of the first one.
+2. If a jack is at hand, measure its terminals: up to 1.21 mm wide (T, TN) and 0.97 mm (S) fit, also when they stand 0.2 mm off.
 3. Order the board with **black solder mask**, white print, 1.6 mm, with all four jacks soldered.
 4. Compare the two test panels: the logo, the thinnest lines, how light the laser mark is, and the metal beside the screw slots.
 
@@ -25,9 +25,7 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 
 | Hold | Settled by |
 | --- | --- |
-| Jack pad drills are held: the drawing callouts are not proven terminal sizes | Measure jacks from the fitted lot on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| 3U: only 0.035 mm is left after tolerances between a sleeve pad and the next jack body | Measure real jack bodies, then fit one board |
-| Jack nut, washer, plug and screw head sizes have no source; the checks use trial values | Measure the supplied hardware |
+| Jack holes come from a drawing only | Try one real jack in the holes |
+| Plug and screw head sizes have no source; the checks use trial values | Measure the supplied hardware |
 | Rotations in the placement files are KiCad's | Compare with the assembly house's preview |
-| WQP518MA has no adopted order code | JLCPCB cancelled the pre-order of C53058333. Choose the jack first (step 2) |
 | Panel: 0.90 mm of metal beside the screw slots, print and tolerances are not confirmed | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |

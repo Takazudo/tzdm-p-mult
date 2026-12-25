@@ -83,7 +83,7 @@ def check_nets(variant: str, nets: dict[str, set]) -> list[str]:
 
 def check(root: Path, out: Path, erc_too=True) -> list[str]:
     errors = []
-    identity = ('WQP518MA', 'Qingpu', f'{spec.LIB}:{spec.FOOTPRINT}')
+    identity = ('PJ301CM', 'HOAUC', f'{spec.LIB}:{spec.FOOTPRINT}')
     for variant in spec.VARIANTS:
         erc, net = export(root, variant, out)
         if erc_too:
