@@ -66,7 +66,7 @@ def swap(old: str, new: str):
 FAULTS = {
     'an open tip bus': (swap('    [(TIP_X[0], LANE_Y), (TIP_X[1], LANE_Y)],\n', ''), 'unconnected_items'),
     'a tip track across a sleeve pad': (swap('LANE_Y = PANEL_H / 2', "LANE_Y = JACKS['J1'][1]"), 'shorting_items'),
-    'the first planned 24.4 board': (swap('BOARD_W, BOARD_H = 24.80', 'BOARD_W, BOARD_H = 24.40'), 'copper_edge_clearance'),
+    'a 23.6 board': (swap('BOARD_W, BOARD_H = 24.80', 'BOARD_W, BOARD_H = 23.60'), 'copper_edge_clearance'),
 }
 
 
